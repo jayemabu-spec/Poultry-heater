@@ -1,0 +1,1133 @@
+{
+  "version": 1,
+  "document": "Agro drone.kicad_sch",
+  "schematic": "Agro drone.kicad_sch",
+  "sha256": "0a9afd3816536a094f1b8b8bd72850d9f5656c597971dea28017d17033bacbfd",
+  "root_uuid": "a0ddaafb-633a-424a-9e56-0daaf3559a28",
+  "updated_at": "2026-12-16T23:23:09.473620Z",
+  "spec": {
+    "title": "Agricultural environmental monitor",
+    "layout": [
+      [
+        "usb",
+        "power"
+      ],
+      [
+        "mcu",
+        "sensor"
+      ]
+    ],
+    "symbols": {
+      "USB": {
+        "lcsc": "C165948",
+        "left": [
+          "A1B12",
+          "B1A12",
+          "EH"
+        ],
+        "right": [
+          "A4B9",
+          "B4A9",
+          "A5",
+          "B5",
+          "A6",
+          "B6",
+          "A7",
+          "B7",
+          "A8",
+          "B8"
+        ]
+      },
+      "ESD": {
+        "lcsc": "C7519",
+        "left": [
+          "1",
+          "3"
+        ],
+        "right": [
+          "6",
+          "4"
+        ],
+        "top": [
+          "5"
+        ],
+        "bottom": [
+          "2"
+        ]
+      },
+      "LDO": {
+        "lcsc": "C51118",
+        "left": [
+          "VIN",
+          "EN"
+        ],
+        "right": [
+          "VOUT"
+        ],
+        "bottom": [
+          "GND"
+        ]
+      },
+      "ESP": {
+        "lcsc": "C2913198",
+        "top": [
+          "3V3"
+        ],
+        "bottom": [
+          "GND",
+          "EP"
+        ],
+        "left": [
+          "EN",
+          "IO0",
+          "IO19",
+          "IO20",
+          "IO4",
+          "IO5"
+        ],
+        "right": [
+          "IO1",
+          "IO2",
+          "RXD0",
+          "TXD0"
+        ]
+      },
+      "SENSOR": {
+        "lcsc": "C2909890",
+        "top": [
+          "VDD"
+        ],
+        "bottom": [
+          "VSS",
+          "EP"
+        ],
+        "left": [
+          "SDA",
+          "SCL"
+        ]
+      },
+      "SW": {
+        "lcsc": "C720477",
+        "left": [
+          "1"
+        ],
+        "right": [
+          "2"
+        ]
+      }
+    },
+    "sections": [
+      {
+        "id": "usb",
+        "title": "USB-C POWER AND USB DATA",
+        "parts": [
+          {
+            "ref": "J1",
+            "symbol": "USB",
+            "at": [
+              7,
+              11
+            ]
+          },
+          {
+            "ref": "D1",
+            "symbol": "ESD",
+            "at": [
+              30,
+              18
+            ]
+          },
+          {
+            "ref": "R1",
+            "symbol": "R",
+            "value": "5.1k",
+            "lcsc": "C23186",
+            "footprint": "Resistor_SMD:R_0603_1608Metric"
+          },
+          {
+            "ref": "R2",
+            "symbol": "R",
+            "value": "5.1k",
+            "lcsc": "C23186",
+            "footprint": "Resistor_SMD:R_0603_1608Metric"
+          }
+        ],
+        "connect": [
+          {
+            "attach": {
+              "J1.A1B12": "GND",
+              "J1.B1A12": "GND",
+              "J1.EH": "GND",
+              "J1.A4B9": "VBUS",
+              "J1.B4A9": "VBUS",
+              "J1.A5": "CC1",
+              "J1.B5": "CC2",
+              "J1.A6": "USB_DP",
+              "J1.B6": "USB_DP",
+              "J1.A7": "USB_DM",
+              "J1.B7": "USB_DM",
+              "D1.1": "USB_DP",
+              "D1.6": "USB_DP",
+              "D1.3": "USB_DM",
+              "D1.4": "USB_DM",
+              "D1.2": "GND",
+              "D1.5": "VBUS"
+            }
+          },
+          {
+            "chain": [
+              "CC1",
+              "R1",
+              "GND"
+            ],
+            "at": [
+              17,
+              3
+            ],
+            "dir": "down"
+          },
+          {
+            "chain": [
+              "CC2",
+              "R2",
+              "GND"
+            ],
+            "at": [
+              23,
+              3
+            ],
+            "dir": "down"
+          },
+          {
+            "nc": [
+              "J1.A8",
+              "J1.B8"
+            ]
+          },
+          {
+            "pwr_flag": {
+              "net": "VBUS"
+            }
+          },
+          {
+            "pwr_flag": {
+              "net": "GND"
+            }
+          }
+        ]
+      },
+      {
+        "id": "power",
+        "title": "3.3 V REGULATOR",
+        "parts": [
+          {
+            "ref": "U2",
+            "symbol": "LDO",
+            "at": [
+              15,
+              10
+            ]
+          },
+          {
+            "ref": "C1",
+            "symbol": "C",
+            "value": "10uF",
+            "lcsc": "C15850",
+            "footprint": "Capacitor_SMD:C_0805_2012Metric"
+          },
+          {
+            "ref": "C2",
+            "symbol": "C",
+            "value": "10uF",
+            "lcsc": "C15850",
+            "footprint": "Capacitor_SMD:C_0805_2012Metric"
+          }
+        ],
+        "connect": [
+          {
+            "attach": {
+              "U2.EN": "VBUS",
+              "U2.GND": "GND"
+            }
+          },
+          {
+            "decouple": {
+              "pin": "U2.VIN",
+              "rail": "VBUS",
+              "caps": [
+                "C1"
+              ],
+              "side": "left"
+            }
+          },
+          {
+            "decouple": {
+              "pin": "U2.VOUT",
+              "rail": "+3V3",
+              "caps": [
+                "C2"
+              ],
+              "side": "right"
+            }
+          },
+          {
+            "nc": [
+              "U2.NC"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "mcu",
+        "title": "ESP32-S3 AND PROGRAMMING",
+        "parts": [
+          {
+            "ref": "U1",
+            "symbol": "ESP",
+            "at": [
+              30,
+              18
+            ]
+          },
+          {
+            "ref": "C3",
+            "symbol": "C",
+            "value": "10uF",
+            "lcsc": "C15850",
+            "footprint": "Capacitor_SMD:C_0805_2012Metric"
+          },
+          {
+            "ref": "C4",
+            "symbol": "C",
+            "value": "100nF",
+            "lcsc": "C14663",
+            "footprint": "Capacitor_SMD:C_0603_1608Metric"
+          },
+          {
+            "ref": "C5",
+            "symbol": "C",
+            "value": "1uF",
+            "lcsc": "C15849",
+            "footprint": "Capacitor_SMD:C_0603_1608Metric"
+          },
+          {
+            "ref": "R3",
+            "symbol": "R",
+            "value": "10k",
+            "lcsc": "C25804",
+            "footprint": "Resistor_SMD:R_0603_1608Metric"
+          },
+          {
+            "ref": "R4",
+            "symbol": "R",
+            "value": "10k",
+            "lcsc": "C25804",
+            "footprint": "Resistor_SMD:R_0603_1608Metric"
+          },
+          {
+            "ref": "R5",
+            "symbol": "R",
+            "value": "22R",
+            "lcsc": "C23345",
+            "footprint": "Resistor_SMD:R_0603_1608Metric"
+          },
+          {
+            "ref": "R6",
+            "symbol": "R",
+            "value": "22R",
+            "lcsc": "C23345",
+            "footprint": "Resistor_SMD:R_0603_1608Metric"
+          },
+          {
+            "ref": "SW1",
+            "symbol": "SW"
+          },
+          {
+            "ref": "SW2",
+            "symbol": "SW"
+          }
+        ],
+        "connect": [
+          {
+            "attach": {
+              "U1.GND": "GND",
+              "U1.EP": "GND",
+              "U1.IO4": "I2C_SDA",
+              "U1.IO5": "I2C_SCL",
+              "U1.EN": "RESET",
+              "U1.IO0": "BOOT",
+              "U1.IO19": "USB_MCU_DM",
+              "U1.IO20": "USB_MCU_DP"
+            }
+          },
+          {
+            "decouple": {
+              "pin": "U1.3V3",
+              "rail": "+3V3",
+              "caps": [
+                "C3",
+                "C4"
+              ],
+              "side": "right"
+            }
+          },
+          {
+            "chain": [
+              "+3V3",
+              "R3",
+              "@RESET",
+              "C5",
+              "GND"
+            ],
+            "at": [
+              3,
+              3
+            ],
+            "dir": "down"
+          },
+          {
+            "chain": [
+              "SW1",
+              "GND"
+            ],
+            "from": "@RESET",
+            "dir": "right"
+          },
+          {
+            "chain": [
+              "+3V3",
+              "R4",
+              "BOOT"
+            ],
+            "at": [
+              19,
+              3
+            ],
+            "dir": "down"
+          },
+          {
+            "chain": [
+              "BOOT",
+              "SW2",
+              "GND"
+            ],
+            "at": [
+              3,
+              22
+            ],
+            "dir": "right"
+          },
+          {
+            "chain": [
+              "USB_MCU_DM",
+              "R5",
+              "USB_DM"
+            ],
+            "at": [
+              3,
+              27
+            ],
+            "dir": "right"
+          },
+          {
+            "chain": [
+              "USB_MCU_DP",
+              "R6",
+              "USB_DP"
+            ],
+            "at": [
+              3,
+              31
+            ],
+            "dir": "right"
+          },
+          {
+            "nc": [
+              "U1.IO1",
+              "U1.IO2",
+              "U1.RXD0",
+              "U1.TXD0",
+              "U1.IO6",
+              "U1.IO7",
+              "U1.IO15",
+              "U1.IO16",
+              "U1.IO17",
+              "U1.IO18",
+              "U1.IO8",
+              "U1.IO3",
+              "U1.IO46",
+              "U1.IO9",
+              "U1.IO10",
+              "U1.IO11",
+              "U1.IO12",
+              "U1.IO13",
+              "U1.IO14",
+              "U1.IO21",
+              "U1.IO47",
+              "U1.IO48",
+              "U1.IO45",
+              "U1.IO35",
+              "U1.IO36",
+              "U1.IO37",
+              "U1.IO38",
+              "U1.IO39",
+              "U1.IO40",
+              "U1.IO41",
+              "U1.IO42"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sensor",
+        "title": "TEMPERATURE AND HUMIDITY",
+        "notes": [
+          "Expose to ambient air; protect from direct water, dust and solar heating."
+        ],
+        "parts": [
+          {
+            "ref": "U3",
+            "symbol": "SENSOR",
+            "at": [
+              16,
+              10
+            ],
+            "footprint": "Sensor_Humidity:Sensirion_DFN-4_1.5x1.5mm_P0.8mm_SHT4x_NoCentralPad"
+          },
+          {
+            "ref": "C6",
+            "symbol": "C",
+            "value": "100nF",
+            "lcsc": "C14663",
+            "footprint": "Capacitor_SMD:C_0603_1608Metric"
+          },
+          {
+            "ref": "R7",
+            "symbol": "R",
+            "value": "4.7k",
+            "lcsc": "C23162",
+            "footprint": "Resistor_SMD:R_0603_1608Metric"
+          },
+          {
+            "ref": "R8",
+            "symbol": "R",
+            "value": "4.7k",
+            "lcsc": "C23162",
+            "footprint": "Resistor_SMD:R_0603_1608Metric"
+          }
+        ],
+        "connect": [
+          {
+            "attach": {
+              "U3.VSS": "GND",
+              "U3.SDA": "I2C_SDA",
+              "U3.SCL": "I2C_SCL"
+            }
+          },
+          {
+            "decouple": {
+              "pin": "U3.VDD",
+              "rail": "+3V3",
+              "caps": [
+                "C6"
+              ],
+              "side": "right"
+            }
+          },
+          {
+            "chain": [
+              "+3V3",
+              "R7",
+              "I2C_SDA"
+            ],
+            "at": [
+              3,
+              4
+            ],
+            "dir": "down"
+          },
+          {
+            "chain": [
+              "+3V3",
+              "R8",
+              "I2C_SCL"
+            ],
+            "at": [
+              8,
+              4
+            ],
+            "dir": "down"
+          },
+          {
+            "nc": [
+              "U3.EP"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "built_spec": {
+    "title": "Agricultural environmental monitor",
+    "layout": [
+      [
+        "usb",
+        "power"
+      ],
+      [
+        "mcu",
+        "sensor"
+      ]
+    ],
+    "symbols": {
+      "USB": {
+        "lcsc": "C165948",
+        "left": [
+          "A1B12",
+          "B1A12",
+          "EH"
+        ],
+        "right": [
+          "A4B9",
+          "B4A9",
+          "A5",
+          "B5",
+          "A6",
+          "B6",
+          "A7",
+          "B7",
+          "A8",
+          "B8"
+        ]
+      },
+      "ESD": {
+        "lcsc": "C7519",
+        "left": [
+          "1",
+          "3"
+        ],
+        "right": [
+          "6",
+          "4"
+        ],
+        "top": [
+          "5"
+        ],
+        "bottom": [
+          "2"
+        ]
+      },
+      "LDO": {
+        "lcsc": "C51118",
+        "left": [
+          "VIN",
+          "EN"
+        ],
+        "right": [
+          "VOUT"
+        ],
+        "bottom": [
+          "GND"
+        ]
+      },
+      "ESP": {
+        "lcsc": "C2913198",
+        "top": [
+          "3V3"
+        ],
+        "bottom": [
+          "GND",
+          "EP"
+        ],
+        "left": [
+          "EN",
+          "IO0",
+          "IO19",
+          "IO20",
+          "IO4",
+          "IO5"
+        ],
+        "right": [
+          "IO1",
+          "IO2",
+          "RXD0",
+          "TXD0"
+        ]
+      },
+      "SENSOR": {
+        "lcsc": "C2909890",
+        "top": [
+          "VDD"
+        ],
+        "bottom": [
+          "VSS",
+          "EP"
+        ],
+        "left": [
+          "SDA",
+          "SCL"
+        ]
+      },
+      "SW": {
+        "lcsc": "C720477",
+        "left": [
+          "1"
+        ],
+        "right": [
+          "2"
+        ]
+      }
+    },
+    "sections": [
+      {
+        "id": "usb",
+        "title": "USB-C POWER AND USB DATA",
+        "parts": [
+          {
+            "ref": "J1",
+            "symbol": "USB",
+            "at": [
+              7,
+              11
+            ]
+          },
+          {
+            "ref": "D1",
+            "symbol": "ESD",
+            "at": [
+              30,
+              18
+            ]
+          },
+          {
+            "ref": "R1",
+            "symbol": "R",
+            "value": "5.1k",
+            "lcsc": "C23186",
+            "footprint": "Resistor_SMD:R_0603_1608Metric"
+          },
+          {
+            "ref": "R2",
+            "symbol": "R",
+            "value": "5.1k",
+            "lcsc": "C23186",
+            "footprint": "Resistor_SMD:R_0603_1608Metric"
+          }
+        ],
+        "connect": [
+          {
+            "attach": {
+              "J1.A1B12": "GND",
+              "J1.B1A12": "GND",
+              "J1.EH": "GND",
+              "J1.A4B9": "VBUS",
+              "J1.B4A9": "VBUS",
+              "J1.A5": "CC1",
+              "J1.B5": "CC2",
+              "J1.A6": "USB_DP",
+              "J1.B6": "USB_DP",
+              "J1.A7": "USB_DM",
+              "J1.B7": "USB_DM",
+              "D1.1": "USB_DP",
+              "D1.6": "USB_DP",
+              "D1.3": "USB_DM",
+              "D1.4": "USB_DM",
+              "D1.2": "GND",
+              "D1.5": "VBUS"
+            }
+          },
+          {
+            "chain": [
+              "CC1",
+              "R1",
+              "GND"
+            ],
+            "at": [
+              17,
+              3
+            ],
+            "dir": "down"
+          },
+          {
+            "chain": [
+              "CC2",
+              "R2",
+              "GND"
+            ],
+            "at": [
+              23,
+              3
+            ],
+            "dir": "down"
+          },
+          {
+            "nc": [
+              "J1.A8",
+              "J1.B8"
+            ]
+          },
+          {
+            "pwr_flag": {
+              "net": "VBUS"
+            }
+          },
+          {
+            "pwr_flag": {
+              "net": "GND"
+            }
+          }
+        ]
+      },
+      {
+        "id": "power",
+        "title": "3.3 V REGULATOR",
+        "parts": [
+          {
+            "ref": "U2",
+            "symbol": "LDO",
+            "at": [
+              15,
+              10
+            ]
+          },
+          {
+            "ref": "C1",
+            "symbol": "C",
+            "value": "10uF",
+            "lcsc": "C15850",
+            "footprint": "Capacitor_SMD:C_0805_2012Metric"
+          },
+          {
+            "ref": "C2",
+            "symbol": "C",
+            "value": "10uF",
+            "lcsc": "C15850",
+            "footprint": "Capacitor_SMD:C_0805_2012Metric"
+          }
+        ],
+        "connect": [
+          {
+            "attach": {
+              "U2.EN": "VBUS",
+              "U2.GND": "GND"
+            }
+          },
+          {
+            "decouple": {
+              "pin": "U2.VIN",
+              "rail": "VBUS",
+              "caps": [
+                "C1"
+              ],
+              "side": "left"
+            }
+          },
+          {
+            "decouple": {
+              "pin": "U2.VOUT",
+              "rail": "+3V3",
+              "caps": [
+                "C2"
+              ],
+              "side": "right"
+            }
+          },
+          {
+            "nc": [
+              "U2.NC"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "mcu",
+        "title": "ESP32-S3 AND PROGRAMMING",
+        "parts": [
+          {
+            "ref": "U1",
+            "symbol": "ESP",
+            "at": [
+              30,
+              18
+            ]
+          },
+          {
+            "ref": "C3",
+            "symbol": "C",
+            "value": "10uF",
+            "lcsc": "C15850",
+            "footprint": "Capacitor_SMD:C_0805_2012Metric"
+          },
+          {
+            "ref": "C4",
+            "symbol": "C",
+            "value": "100nF",
+            "lcsc": "C14663",
+            "footprint": "Capacitor_SMD:C_0603_1608Metric"
+          },
+          {
+            "ref": "C5",
+            "symbol": "C",
+            "value": "1uF",
+            "lcsc": "C15849",
+            "footprint": "Capacitor_SMD:C_0603_1608Metric"
+          },
+          {
+            "ref": "R3",
+            "symbol": "R",
+            "value": "10k",
+            "lcsc": "C25804",
+            "footprint": "Resistor_SMD:R_0603_1608Metric"
+          },
+          {
+            "ref": "R4",
+            "symbol": "R",
+            "value": "10k",
+            "lcsc": "C25804",
+            "footprint": "Resistor_SMD:R_0603_1608Metric"
+          },
+          {
+            "ref": "R5",
+            "symbol": "R",
+            "value": "22R",
+            "lcsc": "C23345",
+            "footprint": "Resistor_SMD:R_0603_1608Metric"
+          },
+          {
+            "ref": "R6",
+            "symbol": "R",
+            "value": "22R",
+            "lcsc": "C23345",
+            "footprint": "Resistor_SMD:R_0603_1608Metric"
+          },
+          {
+            "ref": "SW1",
+            "symbol": "SW"
+          },
+          {
+            "ref": "SW2",
+            "symbol": "SW"
+          }
+        ],
+        "connect": [
+          {
+            "attach": {
+              "U1.GND": "GND",
+              "U1.EP": "GND",
+              "U1.IO4": "I2C_SDA",
+              "U1.IO5": "I2C_SCL",
+              "U1.EN": "RESET",
+              "U1.IO0": "BOOT",
+              "U1.IO19": "USB_MCU_DM",
+              "U1.IO20": "USB_MCU_DP"
+            }
+          },
+          {
+            "decouple": {
+              "pin": "U1.3V3",
+              "rail": "+3V3",
+              "caps": [
+                "C3",
+                "C4"
+              ],
+              "side": "right"
+            }
+          },
+          {
+            "chain": [
+              "+3V3",
+              "R3",
+              "@RESET",
+              "C5",
+              "GND"
+            ],
+            "at": [
+              3,
+              3
+            ],
+            "dir": "down"
+          },
+          {
+            "chain": [
+              "SW1",
+              "GND"
+            ],
+            "from": "@RESET",
+            "dir": "right"
+          },
+          {
+            "chain": [
+              "+3V3",
+              "R4",
+              "BOOT"
+            ],
+            "at": [
+              19,
+              3
+            ],
+            "dir": "down"
+          },
+          {
+            "chain": [
+              "BOOT",
+              "SW2",
+              "GND"
+            ],
+            "at": [
+              3,
+              22
+            ],
+            "dir": "right"
+          },
+          {
+            "chain": [
+              "USB_MCU_DM",
+              "R5",
+              "USB_DM"
+            ],
+            "at": [
+              3,
+              27
+            ],
+            "dir": "right"
+          },
+          {
+            "chain": [
+              "USB_MCU_DP",
+              "R6",
+              "USB_DP"
+            ],
+            "at": [
+              3,
+              31
+            ],
+            "dir": "right"
+          },
+          {
+            "nc": [
+              "U1.IO1",
+              "U1.IO2",
+              "U1.RXD0",
+              "U1.TXD0",
+              "U1.IO6",
+              "U1.IO7",
+              "U1.IO15",
+              "U1.IO16",
+              "U1.IO17",
+              "U1.IO18",
+              "U1.IO8",
+              "U1.IO3",
+              "U1.IO46",
+              "U1.IO9",
+              "U1.IO10",
+              "U1.IO11",
+              "U1.IO12",
+              "U1.IO13",
+              "U1.IO14",
+              "U1.IO21",
+              "U1.IO47",
+              "U1.IO48",
+              "U1.IO45",
+              "U1.IO35",
+              "U1.IO36",
+              "U1.IO37",
+              "U1.IO38",
+              "U1.IO39",
+              "U1.IO40",
+              "U1.IO41",
+              "U1.IO42"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "sensor",
+        "title": "TEMPERATURE AND HUMIDITY",
+        "notes": [
+          "Expose to ambient air; protect from direct water, dust and solar heating."
+        ],
+        "parts": [
+          {
+            "ref": "U3",
+            "symbol": "SENSOR",
+            "at": [
+              16,
+              10
+            ],
+            "footprint": "Sensor_Humidity:Sensirion_DFN-4_1.5x1.5mm_P0.8mm_SHT4x_NoCentralPad"
+          },
+          {
+            "ref": "C6",
+            "symbol": "C",
+            "value": "100nF",
+            "lcsc": "C14663",
+            "footprint": "Capacitor_SMD:C_0603_1608Metric"
+          },
+          {
+            "ref": "R7",
+            "symbol": "R",
+            "value": "4.7k",
+            "lcsc": "C23162",
+            "footprint": "Resistor_SMD:R_0603_1608Metric"
+          },
+          {
+            "ref": "R8",
+            "symbol": "R",
+            "value": "4.7k",
+            "lcsc": "C23162",
+            "footprint": "Resistor_SMD:R_0603_1608Metric"
+          }
+        ],
+        "connect": [
+          {
+            "attach": {
+              "U3.VSS": "GND",
+              "U3.SDA": "I2C_SDA",
+              "U3.SCL": "I2C_SCL"
+            }
+          },
+          {
+            "decouple": {
+              "pin": "U3.VDD",
+              "rail": "+3V3",
+              "caps": [
+                "C6"
+              ],
+              "side": "right"
+            }
+          },
+          {
+            "chain": [
+              "+3V3",
+              "R7",
+              "I2C_SDA"
+            ],
+            "at": [
+              3,
+              4
+            ],
+            "dir": "down"
+          },
+          {
+            "chain": [
+              "+3V3",
+              "R8",
+              "I2C_SCL"
+            ],
+            "at": [
+              8,
+              4
+            ],
+            "dir": "down"
+          },
+          {
+            "nc": [
+              "U3.EP"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "symbol_cache": {}
+}

@@ -1,0 +1,781 @@
+{
+  "version": 1,
+  "document": "Smart water controller.kicad_sch",
+  "schematic": "Smart water controller.kicad_sch",
+  "sha256": "b7fd79de4bbb249c5913038f55767f2bfe0cde9f78806533a883f2e64c87b235",
+  "root_uuid": "33b6aeef-3bd3-4f38-b0f2-8128cea2ddd6",
+  "updated_at": "2026-12-16T22:59:29.620161Z",
+  "spec": {
+    "title": "12 V Float Pump Controller - Contactor Pilot",
+    "rev": "A",
+    "rails": [
+      "+12V"
+    ],
+    "notes": [
+      "LOW-VOLTAGE CONTROL ONLY: external 12 VDC coil contactor rated for motor.",
+      "FLOATS: SOURCE and HIGH closed when safe; LOW closes at low tank level.",
+      "MANUAL ON retains HIGH and SOURCE interlocks. OFF is centre-open.",
+      "Regulated isolated 12 V supply; contactor coil <= 0.4 A. No mains on PCB."
+    ],
+    "symbols": {
+      "TERM2": {
+        "lcsc": "C8465",
+        "left": [
+          "1",
+          "2"
+        ]
+      },
+      "TERM3": {
+        "lcsc": "C72334",
+        "left": [
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "RELAY": {
+        "lcsc": "C30431",
+        "left": [
+          "1",
+          "2"
+        ],
+        "right": [
+          "4",
+          "5",
+          "3"
+        ],
+        "pin_types": {
+          "1": "passive",
+          "2": "passive",
+          "3": "passive",
+          "4": "passive",
+          "5": "passive"
+        }
+      },
+      "MOS": {
+        "lcsc": "C7420347",
+        "left": [
+          "G"
+        ],
+        "right": [
+          "D"
+        ],
+        "bottom": [
+          "S"
+        ]
+      },
+      "DIODE": {
+        "lcsc": "C2480",
+        "left": [
+          "A"
+        ],
+        "right": [
+          "K"
+        ]
+      },
+      "TVS": {
+        "lcsc": "C19077538",
+        "left": [
+          "A"
+        ],
+        "right": [
+          "K"
+        ]
+      },
+      "ZENER": {
+        "lcsc": "C19077412",
+        "left": [
+          "A"
+        ],
+        "right": [
+          "K"
+        ]
+      },
+      "FUSE": {
+        "lcsc": "C369169",
+        "left": [
+          "1"
+        ],
+        "right": [
+          "2"
+        ]
+      }
+    },
+    "sections": [
+      {
+        "id": "supply",
+        "title": "12 V INPUT AND PROTECTION",
+        "parts": [
+          {
+            "ref": "J1",
+            "symbol": "TERM2",
+            "value": "12V IN",
+            "at": [
+              3,
+              5
+            ]
+          },
+          {
+            "ref": "F1",
+            "symbol": "FUSE",
+            "at": [
+              12,
+              2
+            ]
+          },
+          {
+            "ref": "D1",
+            "symbol": "DIODE",
+            "at": [
+              24,
+              2
+            ]
+          },
+          {
+            "ref": "D2",
+            "symbol": "TVS",
+            "at": [
+              34,
+              8
+            ]
+          },
+          {
+            "ref": "C1",
+            "symbol": "C",
+            "value": "100nF",
+            "lcsc": "C14663",
+            "footprint": "Capacitor_SMD:C_0603_1608Metric",
+            "at": [
+              43,
+              8
+            ]
+          }
+        ],
+        "connect": [
+          {
+            "attach": {
+              "J1.1": "VIN",
+              "J1.2": "GND",
+              "F1.1": "VIN",
+              "D1.K": "+12V",
+              "D2.K": "+12V",
+              "D2.A": "GND",
+              "C1.1": "+12V",
+              "C1.2": "GND"
+            }
+          },
+          {
+            "wire": [
+              "F1.2",
+              "D1.A"
+            ],
+            "net": "FUSED"
+          },
+          {
+            "pwr_flag": {
+              "net": "+12V"
+            }
+          },
+          {
+            "pwr_flag": {
+              "net": "GND"
+            }
+          }
+        ],
+        "notes": [
+          "F1 is resettable; not a substitute for motor fusing."
+        ]
+      },
+      {
+        "id": "floats",
+        "title": "FAIL-OPEN FLOATS AND MODE SELECTOR",
+        "parts": [
+          {
+            "ref": "J2",
+            "symbol": "TERM2",
+            "value": "SOURCE OK",
+            "at": [
+              4,
+              4
+            ]
+          },
+          {
+            "ref": "J3",
+            "symbol": "TERM2",
+            "value": "TANK HIGH",
+            "at": [
+              20,
+              4
+            ]
+          },
+          {
+            "ref": "J4",
+            "symbol": "TERM2",
+            "value": "TANK LOW",
+            "at": [
+              38,
+              4
+            ]
+          },
+          {
+            "ref": "J6",
+            "symbol": "TERM3",
+            "value": "AUTO OFF ON",
+            "at": [
+              20,
+              13
+            ]
+          }
+        ],
+        "connect": [
+          {
+            "attach": {
+              "J2.1": "+12V",
+              "J2.2": "SOURCE_OK",
+              "J3.1": "SOURCE_OK",
+              "J3.2": "SAFE_12V",
+              "J4.1": "AUTO",
+              "J4.2": "RUN",
+              "J6.1": "AUTO",
+              "J6.2": "SAFE_12V",
+              "J6.3": "RUN"
+            }
+          }
+        ],
+        "notes": [
+          "J2 closed when source has water; J3 opens at full.",
+          "J4 closes below low; J6 uses external SPDT centre-off."
+        ]
+      },
+      {
+        "id": "latch",
+        "title": "AUTO LATCH RELAY",
+        "parts": [
+          {
+            "ref": "K1",
+            "symbol": "RELAY",
+            "at": [
+              12,
+              7
+            ]
+          },
+          {
+            "ref": "D3",
+            "symbol": "DIODE",
+            "at": [
+              30,
+              10
+            ]
+          }
+        ],
+        "connect": [
+          {
+            "attach": {
+              "K1.1": "RUN",
+              "K1.4": "GND",
+              "K1.5": "AUTO",
+              "K1.2": "RUN",
+              "D3.K": "RUN",
+              "D3.A": "GND"
+            }
+          },
+          {
+            "nc": [
+              "K1.3"
+            ]
+          }
+        ],
+        "notes": [
+          "K1.1/4 coil; 5 common; 2 NO; 3 NC unused."
+        ]
+      },
+      {
+        "id": "output",
+        "title": "EXTERNAL CONTACTOR COIL DRIVER",
+        "parts": [
+          {
+            "ref": "J5",
+            "symbol": "TERM2",
+            "value": "12V COIL",
+            "at": [
+              28,
+              5
+            ]
+          },
+          {
+            "ref": "Q1",
+            "symbol": "MOS",
+            "at": [
+              20,
+              10
+            ]
+          },
+          {
+            "ref": "D4",
+            "symbol": "DIODE",
+            "at": [
+              34,
+              15
+            ]
+          },
+          {
+            "ref": "D5",
+            "symbol": "ZENER",
+            "at": [
+              13,
+              19
+            ]
+          },
+          {
+            "ref": "R1",
+            "symbol": "R",
+            "value": "1k",
+            "lcsc": "C21190",
+            "footprint": "Resistor_SMD:R_0603_1608Metric"
+          },
+          {
+            "ref": "R2",
+            "symbol": "R",
+            "value": "100k",
+            "lcsc": "C25803",
+            "footprint": "Resistor_SMD:R_0603_1608Metric",
+            "at": [
+              2,
+              17
+            ]
+          }
+        ],
+        "connect": [
+          {
+            "attach": {
+              "J5.1": "+12V",
+              "J5.2": "COIL_LOW",
+              "Q1.D": "COIL_LOW",
+              "Q1.S": "GND",
+              "D4.K": "+12V",
+              "D4.A": "COIL_LOW",
+              "D5.K": "GATE",
+              "D5.A": "GND",
+              "R2.1": "GATE",
+              "R2.2": "GND"
+            }
+          },
+          {
+            "chain": [
+              "RUN",
+              "R1",
+              "@GATE",
+              "Q1.G"
+            ],
+            "at": [
+              3,
+              6
+            ],
+            "dir": "right"
+          }
+        ],
+        "notes": [
+          "Contactor coil only, <=0.4 A; do not connect motor here.",
+          "D4 flyback; Q1 is low-side switching."
+        ]
+      }
+    ],
+    "layout": [
+      [
+        "supply",
+        "floats"
+      ],
+      [
+        "latch",
+        "output"
+      ]
+    ]
+  },
+  "built_spec": {
+    "title": "12 V Float Pump Controller - Contactor Pilot",
+    "rev": "A",
+    "rails": [
+      "+12V"
+    ],
+    "notes": [
+      "LOW-VOLTAGE CONTROL ONLY: external 12 VDC coil contactor rated for motor.",
+      "FLOATS: SOURCE and HIGH closed when safe; LOW closes at low tank level.",
+      "MANUAL ON retains HIGH and SOURCE interlocks. OFF is centre-open.",
+      "Regulated isolated 12 V supply; contactor coil <= 0.4 A. No mains on PCB."
+    ],
+    "symbols": {
+      "TERM2": {
+        "lcsc": "C8465",
+        "left": [
+          "1",
+          "2"
+        ]
+      },
+      "TERM3": {
+        "lcsc": "C72334",
+        "left": [
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "RELAY": {
+        "lcsc": "C30431",
+        "left": [
+          "1",
+          "2"
+        ],
+        "right": [
+          "4",
+          "5",
+          "3"
+        ],
+        "pin_types": {
+          "1": "passive",
+          "2": "passive",
+          "3": "passive",
+          "4": "passive",
+          "5": "passive"
+        }
+      },
+      "MOS": {
+        "lcsc": "C7420347",
+        "left": [
+          "G"
+        ],
+        "right": [
+          "D"
+        ],
+        "bottom": [
+          "S"
+        ]
+      },
+      "DIODE": {
+        "lcsc": "C2480",
+        "left": [
+          "A"
+        ],
+        "right": [
+          "K"
+        ]
+      },
+      "TVS": {
+        "lcsc": "C19077538",
+        "left": [
+          "A"
+        ],
+        "right": [
+          "K"
+        ]
+      },
+      "ZENER": {
+        "lcsc": "C19077412",
+        "left": [
+          "A"
+        ],
+        "right": [
+          "K"
+        ]
+      },
+      "FUSE": {
+        "lcsc": "C369169",
+        "left": [
+          "1"
+        ],
+        "right": [
+          "2"
+        ]
+      }
+    },
+    "sections": [
+      {
+        "id": "supply",
+        "title": "12 V INPUT AND PROTECTION",
+        "parts": [
+          {
+            "ref": "J1",
+            "symbol": "TERM2",
+            "value": "12V IN",
+            "at": [
+              3,
+              5
+            ]
+          },
+          {
+            "ref": "F1",
+            "symbol": "FUSE",
+            "at": [
+              12,
+              2
+            ]
+          },
+          {
+            "ref": "D1",
+            "symbol": "DIODE",
+            "at": [
+              24,
+              2
+            ]
+          },
+          {
+            "ref": "D2",
+            "symbol": "TVS",
+            "at": [
+              34,
+              8
+            ]
+          },
+          {
+            "ref": "C1",
+            "symbol": "C",
+            "value": "100nF",
+            "lcsc": "C14663",
+            "footprint": "Capacitor_SMD:C_0603_1608Metric",
+            "at": [
+              43,
+              8
+            ]
+          }
+        ],
+        "connect": [
+          {
+            "attach": {
+              "J1.1": "VIN",
+              "J1.2": "GND",
+              "F1.1": "VIN",
+              "D1.K": "+12V",
+              "D2.K": "+12V",
+              "D2.A": "GND",
+              "C1.1": "+12V",
+              "C1.2": "GND"
+            }
+          },
+          {
+            "wire": [
+              "F1.2",
+              "D1.A"
+            ],
+            "net": "FUSED"
+          },
+          {
+            "pwr_flag": {
+              "net": "+12V"
+            }
+          },
+          {
+            "pwr_flag": {
+              "net": "GND"
+            }
+          }
+        ],
+        "notes": [
+          "F1 is resettable; not a substitute for motor fusing."
+        ]
+      },
+      {
+        "id": "floats",
+        "title": "FAIL-OPEN FLOATS AND MODE SELECTOR",
+        "parts": [
+          {
+            "ref": "J2",
+            "symbol": "TERM2",
+            "value": "SOURCE OK",
+            "at": [
+              4,
+              4
+            ]
+          },
+          {
+            "ref": "J3",
+            "symbol": "TERM2",
+            "value": "TANK HIGH",
+            "at": [
+              20,
+              4
+            ]
+          },
+          {
+            "ref": "J4",
+            "symbol": "TERM2",
+            "value": "TANK LOW",
+            "at": [
+              38,
+              4
+            ]
+          },
+          {
+            "ref": "J6",
+            "symbol": "TERM3",
+            "value": "AUTO OFF ON",
+            "at": [
+              20,
+              13
+            ]
+          }
+        ],
+        "connect": [
+          {
+            "attach": {
+              "J2.1": "+12V",
+              "J2.2": "SOURCE_OK",
+              "J3.1": "SOURCE_OK",
+              "J3.2": "SAFE_12V",
+              "J4.1": "AUTO",
+              "J4.2": "RUN",
+              "J6.1": "AUTO",
+              "J6.2": "SAFE_12V",
+              "J6.3": "RUN"
+            }
+          }
+        ],
+        "notes": [
+          "J2 closed when source has water; J3 opens at full.",
+          "J4 closes below low; J6 uses external SPDT centre-off."
+        ]
+      },
+      {
+        "id": "latch",
+        "title": "AUTO LATCH RELAY",
+        "parts": [
+          {
+            "ref": "K1",
+            "symbol": "RELAY",
+            "at": [
+              12,
+              7
+            ]
+          },
+          {
+            "ref": "D3",
+            "symbol": "DIODE",
+            "at": [
+              30,
+              10
+            ]
+          }
+        ],
+        "connect": [
+          {
+            "attach": {
+              "K1.1": "RUN",
+              "K1.4": "GND",
+              "K1.5": "AUTO",
+              "K1.2": "RUN",
+              "D3.K": "RUN",
+              "D3.A": "GND"
+            }
+          },
+          {
+            "nc": [
+              "K1.3"
+            ]
+          }
+        ],
+        "notes": [
+          "K1.1/4 coil; 5 common; 2 NO; 3 NC unused."
+        ]
+      },
+      {
+        "id": "output",
+        "title": "EXTERNAL CONTACTOR COIL DRIVER",
+        "parts": [
+          {
+            "ref": "J5",
+            "symbol": "TERM2",
+            "value": "12V COIL",
+            "at": [
+              28,
+              5
+            ]
+          },
+          {
+            "ref": "Q1",
+            "symbol": "MOS",
+            "at": [
+              20,
+              10
+            ]
+          },
+          {
+            "ref": "D4",
+            "symbol": "DIODE",
+            "at": [
+              34,
+              15
+            ]
+          },
+          {
+            "ref": "D5",
+            "symbol": "ZENER",
+            "at": [
+              13,
+              19
+            ]
+          },
+          {
+            "ref": "R1",
+            "symbol": "R",
+            "value": "1k",
+            "lcsc": "C21190",
+            "footprint": "Resistor_SMD:R_0603_1608Metric"
+          },
+          {
+            "ref": "R2",
+            "symbol": "R",
+            "value": "100k",
+            "lcsc": "C25803",
+            "footprint": "Resistor_SMD:R_0603_1608Metric",
+            "at": [
+              2,
+              17
+            ]
+          }
+        ],
+        "connect": [
+          {
+            "attach": {
+              "J5.1": "+12V",
+              "J5.2": "COIL_LOW",
+              "Q1.D": "COIL_LOW",
+              "Q1.S": "GND",
+              "D4.K": "+12V",
+              "D4.A": "COIL_LOW",
+              "D5.K": "GATE",
+              "D5.A": "GND",
+              "R2.1": "GATE",
+              "R2.2": "GND"
+            }
+          },
+          {
+            "chain": [
+              "RUN",
+              "R1",
+              "@GATE",
+              "Q1.G"
+            ],
+            "at": [
+              3,
+              6
+            ],
+            "dir": "right"
+          }
+        ],
+        "notes": [
+          "Contactor coil only, <=0.4 A; do not connect motor here.",
+          "D4 flyback; Q1 is low-side switching."
+        ]
+      }
+    ],
+    "layout": [
+      [
+        "supply",
+        "floats"
+      ],
+      [
+        "latch",
+        "output"
+      ]
+    ]
+  },
+  "symbol_cache": {}
+}

@@ -1,0 +1,99 @@
+{
+ "fingerprint": "e5f0fa008c11c306",
+ "nets": {
+  "n:VIN": {
+   "name": "VIN",
+   "kind": "power_rail",
+   "basis": "declared"
+  },
+  "n:GND": {
+   "name": "GND",
+   "kind": "ground",
+   "basis": "structural"
+  },
+  "n:+12V": {
+   "name": "+12V",
+   "kind": "power_rail",
+   "basis": "declared"
+  },
+  "n:FUSED": {
+   "name": "FUSED",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "n:SOURCE_OK": {
+   "name": "SOURCE_OK",
+   "kind": "external_io",
+   "basis": "structural"
+  },
+  "n:SAFE_12V": {
+   "name": "SAFE_12V",
+   "kind": "external_io",
+   "basis": "structural"
+  },
+  "n:AUTO": {
+   "name": "AUTO",
+   "kind": "external_io",
+   "basis": "structural"
+  },
+  "n:RUN": {
+   "name": "RUN",
+   "kind": "external_io",
+   "basis": "structural"
+  },
+  "p:K1.3": {
+   "name": "N_8110392A",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "n:COIL_LOW": {
+   "name": "COIL_LOW",
+   "kind": "external_io",
+   "basis": "structural"
+  },
+  "n:GATE": {
+   "name": "GATE",
+   "kind": "digital_slow",
+   "basis": "structural"
+  }
+ },
+ "parts": {
+  "D2": {
+   "roles": [
+    "protection(+12V)"
+   ]
+  },
+  "C1": {
+   "roles": [
+    "decoupling(+12V)"
+   ],
+   "numbers": {
+    "C": "100 nF",
+    "Operating temperature range (Max) stress": "50~/125 °C"
+   }
+  },
+  "D3": {
+   "roles": [
+    "protection(RUN)"
+   ]
+  },
+  "D5": {
+   "roles": [
+    "protection(GATE)"
+   ]
+  },
+  "R1": {
+   "numbers": {
+    "R": "1000 Ω"
+   }
+  },
+  "R2": {
+   "roles": [
+    "pull_down(GATE)"
+   ],
+   "numbers": {
+    "R": "100 kΩ"
+   }
+  }
+ }
+}

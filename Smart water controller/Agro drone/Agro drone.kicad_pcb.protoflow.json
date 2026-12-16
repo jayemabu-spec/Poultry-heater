@@ -1,0 +1,455 @@
+{
+  "kicadProjectRules": "da7d7faf949aaccdc10a9d606cab4b00b48cba59",
+  "schemaVersion": 1,
+  "setupState": {
+    "layerPreset": "twoLayer",
+    "layers": [
+      {
+        "name": "F.Cu",
+        "visible": true,
+        "routingEnabled": true
+      },
+      {
+        "name": "B.Cu",
+        "visible": true,
+        "routingEnabled": true
+      },
+      {
+        "name": "B.Adhes",
+        "visible": false,
+        "routingEnabled": false
+      },
+      {
+        "name": "F.Adhes",
+        "visible": false,
+        "routingEnabled": false
+      },
+      {
+        "name": "B.Paste",
+        "visible": false,
+        "routingEnabled": false
+      },
+      {
+        "name": "F.Paste",
+        "visible": false,
+        "routingEnabled": false
+      },
+      {
+        "name": "B.SilkS",
+        "visible": true,
+        "routingEnabled": false
+      },
+      {
+        "name": "F.SilkS",
+        "visible": true,
+        "routingEnabled": false
+      },
+      {
+        "name": "B.Mask",
+        "visible": false,
+        "routingEnabled": false
+      },
+      {
+        "name": "F.Mask",
+        "visible": false,
+        "routingEnabled": false
+      },
+      {
+        "name": "Dwgs.User",
+        "visible": true,
+        "routingEnabled": false
+      },
+      {
+        "name": "Cmts.User",
+        "visible": true,
+        "routingEnabled": false
+      },
+      {
+        "name": "Eco1.User",
+        "visible": true,
+        "routingEnabled": false
+      },
+      {
+        "name": "Eco2.User",
+        "visible": true,
+        "routingEnabled": false
+      },
+      {
+        "name": "Edge.Cuts",
+        "visible": true,
+        "routingEnabled": false
+      },
+      {
+        "name": "Margin",
+        "visible": false,
+        "routingEnabled": false
+      },
+      {
+        "name": "B.CrtYd",
+        "visible": true,
+        "routingEnabled": false
+      },
+      {
+        "name": "F.CrtYd",
+        "visible": true,
+        "routingEnabled": false
+      },
+      {
+        "name": "B.Fab",
+        "visible": true,
+        "routingEnabled": false
+      },
+      {
+        "name": "F.Fab",
+        "visible": true,
+        "routingEnabled": false
+      }
+    ],
+    "traceWidthPresets": [
+      {
+        "label": "0.10 mm",
+        "widthMm": 0.1
+      },
+      {
+        "label": "0.127 mm",
+        "widthMm": 0.127
+      },
+      {
+        "label": "0.15 mm",
+        "widthMm": 0.15
+      },
+      {
+        "label": "0.20 mm",
+        "widthMm": 0.2
+      },
+      {
+        "label": "0.25 mm",
+        "widthMm": 0.25
+      },
+      {
+        "label": "0.30 mm",
+        "widthMm": 0.3
+      },
+      {
+        "label": "0.40 mm",
+        "widthMm": 0.4
+      },
+      {
+        "label": "0.50 mm",
+        "widthMm": 0.5
+      },
+      {
+        "label": "0.80 mm",
+        "widthMm": 0.8
+      },
+      {
+        "label": "1.00 mm",
+        "widthMm": 1.0
+      }
+    ],
+    "viaPresets": [
+      {
+        "label": "0.45 / 0.20",
+        "diameterMm": 0.45,
+        "drillMm": 0.2
+      },
+      {
+        "label": "0.60 / 0.30",
+        "diameterMm": 0.6,
+        "drillMm": 0.3
+      },
+      {
+        "label": "0.80 / 0.40",
+        "diameterMm": 0.8,
+        "drillMm": 0.4
+      },
+      {
+        "label": "1.00 / 0.50",
+        "diameterMm": 1.0,
+        "drillMm": 0.5
+      }
+    ],
+    "activeLayerName": "F.Cu",
+    "activeTraceWidthMm": 0.25,
+    "activeViaPreset": {
+      "label": "0.60 / 0.30",
+      "diameterMm": 0.6,
+      "drillMm": 0.3
+    },
+    "defaultTextFontFace": "KiCad Font",
+    "snapToGrid": true,
+    "showGrid": true,
+    "gridSizeMm": 0.25,
+    "clearanceMm": 0.2,
+    "boardEdgeClearanceMm": 0.25
+  },
+  "boardConstraints": {
+    "minTraceWidthMm": 0.127,
+    "minClearanceMm": 0.2,
+    "minViaDiameterMm": 0.5,
+    "minViaDrillMm": 0.3,
+    "minAnnularMm": 0.1,
+    "minHoleMm": 0.3,
+    "holeToHoleMm": 0.25,
+    "holeClearanceMm": 0.2,
+    "ownFootprintHoleClearanceMm": 0.15,
+    "routingGroups": [],
+    "differentialPairs": []
+  },
+  "placementIntent": {
+    "source": "inferred",
+    "clusters": [
+      {
+        "id": "decoupling_U2_C1",
+        "kind": "decoupling",
+        "anchorFootprintId": "U2",
+        "memberFootprintIds": [
+          "C1"
+        ],
+        "maxDistanceMm": 8.0,
+        "strength": "critical",
+        "reason": "C1 is assigned to U2 as the VBUS/GND companion capacitor (global rail assignment)."
+      },
+      {
+        "id": "decoupling_U3_C6",
+        "kind": "decoupling",
+        "anchorFootprintId": "U3",
+        "memberFootprintIds": [
+          "C6"
+        ],
+        "maxDistanceMm": 5.0,
+        "strength": "critical",
+        "reason": "C6 is assigned to U3 as the +3V3/GND companion capacitor (global rail assignment)."
+      },
+      {
+        "id": "decoupling_U2_C3",
+        "kind": "decoupling",
+        "anchorFootprintId": "U2",
+        "memberFootprintIds": [
+          "C3"
+        ],
+        "maxDistanceMm": 8.0,
+        "strength": "critical",
+        "reason": "C3 is assigned to U2 as the +3V3/GND companion capacitor (global rail assignment)."
+      },
+      {
+        "id": "decoupling_U1_C2",
+        "kind": "decoupling",
+        "anchorFootprintId": "U1",
+        "memberFootprintIds": [
+          "C2"
+        ],
+        "maxDistanceMm": 8.0,
+        "strength": "critical",
+        "reason": "C2 is assigned to U1 as the +3V3/GND companion capacitor (global rail assignment)."
+      },
+      {
+        "id": "decoupling_U2_C4",
+        "kind": "decoupling",
+        "anchorFootprintId": "U2",
+        "memberFootprintIds": [
+          "C4"
+        ],
+        "maxDistanceMm": 5.0,
+        "strength": "critical",
+        "reason": "C4 is assigned to U2 as the +3V3/GND companion capacitor (global rail assignment)."
+      },
+      {
+        "id": "functional_J1_R1",
+        "kind": "userDefined",
+        "anchorFootprintId": "J1",
+        "memberFootprintIds": [
+          "R1"
+        ],
+        "maxDistanceMm": 6.0,
+        "strength": "strong",
+        "reason": "R1 supports J1 through local signal net(s) /CC1."
+      },
+      {
+        "id": "functional_J1_D1",
+        "kind": "connectorBank",
+        "anchorFootprintId": "J1",
+        "memberFootprintIds": [
+          "D1"
+        ],
+        "maxDistanceMm": 12.0,
+        "strength": "strong",
+        "reason": "D1 supports J1 through local signal net(s) /USB_DM, /USB_DP."
+      },
+      {
+        "id": "functional_J1_R5",
+        "kind": "userDefined",
+        "anchorFootprintId": "J1",
+        "memberFootprintIds": [
+          "R5"
+        ],
+        "maxDistanceMm": 6.0,
+        "strength": "strong",
+        "reason": "R5 supports J1 through local signal net(s) /USB_DM."
+      },
+      {
+        "id": "functional_J1_R6",
+        "kind": "userDefined",
+        "anchorFootprintId": "J1",
+        "memberFootprintIds": [
+          "R6"
+        ],
+        "maxDistanceMm": 6.0,
+        "strength": "strong",
+        "reason": "R6 supports J1 through local signal net(s) /USB_DP."
+      },
+      {
+        "id": "functional_J1_R2",
+        "kind": "userDefined",
+        "anchorFootprintId": "J1",
+        "memberFootprintIds": [
+          "R2"
+        ],
+        "maxDistanceMm": 6.0,
+        "strength": "strong",
+        "reason": "R2 supports J1 through local signal net(s) /CC2."
+      },
+      {
+        "id": "functional_U1_R3",
+        "kind": "userDefined",
+        "anchorFootprintId": "U1",
+        "memberFootprintIds": [
+          "R3"
+        ],
+        "maxDistanceMm": 6.0,
+        "strength": "strong",
+        "reason": "R3 supports U1 through local signal net(s) /RESET."
+      },
+      {
+        "id": "functional_U1_SW1",
+        "kind": "userDefined",
+        "anchorFootprintId": "U1",
+        "memberFootprintIds": [
+          "SW1"
+        ],
+        "maxDistanceMm": 10.0,
+        "strength": "strong",
+        "reason": "SW1 supports U1 through local signal net(s) /RESET."
+      },
+      {
+        "id": "functional_U1_C5",
+        "kind": "userDefined",
+        "anchorFootprintId": "U1",
+        "memberFootprintIds": [
+          "C5"
+        ],
+        "maxDistanceMm": 6.0,
+        "strength": "strong",
+        "reason": "C5 supports U1 through local signal net(s) /RESET."
+      },
+      {
+        "id": "functional_U1_U3",
+        "kind": "userDefined",
+        "anchorFootprintId": "U1",
+        "memberFootprintIds": [
+          "U3"
+        ],
+        "maxDistanceMm": 6.0,
+        "strength": "strong",
+        "reason": "U3 supports U1 through local signal net(s) /I2C_SDA, /I2C_SCL."
+      },
+      {
+        "id": "functional_U1_R7",
+        "kind": "userDefined",
+        "anchorFootprintId": "U1",
+        "memberFootprintIds": [
+          "R7"
+        ],
+        "maxDistanceMm": 6.0,
+        "strength": "strong",
+        "reason": "R7 supports U1 through local signal net(s) /I2C_SDA."
+      },
+      {
+        "id": "functional_U1_R8",
+        "kind": "userDefined",
+        "anchorFootprintId": "U1",
+        "memberFootprintIds": [
+          "R8"
+        ],
+        "maxDistanceMm": 6.0,
+        "strength": "strong",
+        "reason": "R8 supports U1 through local signal net(s) /I2C_SCL."
+      },
+      {
+        "id": "functional_U1_R4",
+        "kind": "userDefined",
+        "anchorFootprintId": "U1",
+        "memberFootprintIds": [
+          "R4"
+        ],
+        "maxDistanceMm": 6.0,
+        "strength": "strong",
+        "reason": "R4 supports U1 through local signal net(s) /BOOT."
+      },
+      {
+        "id": "functional_U1_SW2",
+        "kind": "userDefined",
+        "anchorFootprintId": "U1",
+        "memberFootprintIds": [
+          "SW2"
+        ],
+        "maxDistanceMm": 10.0,
+        "strength": "strong",
+        "reason": "SW2 supports U1 through local signal net(s) /BOOT."
+      }
+    ],
+    "edgeAffinities": [
+      {
+        "footprintId": "J1",
+        "edge": "bottom",
+        "maxDistanceMm": 4.0,
+        "strength": "critical",
+        "facingOutward": true,
+        "centeredAlongEdge": false,
+        "reason": "J1 appears to be an edge-facing connector and should stay near the bottom edge."
+      },
+      {
+        "footprintId": "D1",
+        "edge": "bottom",
+        "maxDistanceMm": 6.0,
+        "strength": "critical",
+        "facingOutward": true,
+        "centeredAlongEdge": false,
+        "reason": "D1 appears to be an edge-facing connector and should stay near the bottom edge."
+      }
+    ],
+    "regionHints": [],
+    "keepApart": [],
+    "linearGroups": [],
+    "netRules": [
+      {
+        "netName": "+3V3",
+        "optimizationWeight": 0.2,
+        "excludeFromWirelength": false,
+        "reason": "Local supply net keeps a small placement weight so the power path stays coherent without dominating signal nets."
+      },
+      {
+        "netName": "GND",
+        "optimizationWeight": 0.0,
+        "excludeFromWirelength": true,
+        "reason": "Ground or high-fanout plane net is excluded so it does not collapse every block into one centroid."
+      },
+      {
+        "netName": "VBUS",
+        "optimizationWeight": 0.2,
+        "excludeFromWirelength": false,
+        "reason": "Local supply net keeps a small placement weight so the power path stays coherent without dominating signal nets."
+      }
+    ],
+    "compactness": 1.0,
+    "notes": [
+      "Excluded 1 power or plane-style net(s) from wirelength optimization.",
+      "Grouped 18 likely decoupling relationship(s) so support capacitors stay near their ICs.",
+      "Pinned 2 connector-like footprint(s) near their current board edge."
+    ]
+  },
+  "pageSetup": {
+    "paperSize": "Infinite",
+    "paperPortrait": false
+  }
+}

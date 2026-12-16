@@ -1,0 +1,409 @@
+(kicad_sch (version 20250114) (generator "eeschema") (generator_version "9.0")
+  (uuid "969f532d-927f-4ae4-8a7c-ad1bcfa9db42")
+  (paper "A3")
+  (title_block (title "Poultry incubator controller — 12 V DC heater") (date "2026-12-17") (comment 1 "DRAFT: independent high-limit thermostat and fuse required externally.") (comment 2 "DHT11 accuracy is insufficient for precision temperature control."))
+  (lib_symbols
+    (symbol "Device:C"
+      (pin_numbers
+        (hide yes)
+      )
+      (pin_names
+        (offset 0.254)
+      )
+      (exclude_from_sim no)
+      (in_bom yes)
+      (on_board yes)
+      (property "Reference" "C"
+        (at 0.635 2.54 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (effects
+          (font
+            (size 1.27 1.27)
+          )
+          (justify left)
+        )
+      )
+      (property "Value" "C"
+        (at 0.635 -2.54 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (effects
+          (font
+            (size 1.27 1.27)
+          )
+          (justify left)
+        )
+      )
+      (property "Footprint" ""
+        (at 0.9652 -3.81 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (hide yes)
+        (effects
+          (font
+            (size 1.27 1.27)
+          )
+        )
+      )
+      (property "Datasheet" ""
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (hide yes)
+        (effects
+          (font
+            (size 1.27 1.27)
+          )
+        )
+      )
+      (property "Description" "Unpolarized capacitor"
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (hide yes)
+        (effects
+          (font
+            (size 1.27 1.27)
+          )
+        )
+      )
+      (property "ki_keywords" "cap capacitor"
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (hide yes)
+        (effects
+          (font
+            (size 1.27 1.27)
+          )
+        )
+      )
+      (property "ki_fp_filters" "C_*"
+        (at 0 0 0)
+        (show_name no)
+        (do_not_autoplace no)
+        (hide yes)
+        (effects
+          (font
+            (size 1.27 1.27)
+          )
+        )
+      )
+      (symbol "C_0_1"
+        (polyline
+          (pts
+            (xy -2.032 0.762) (xy 2.032 0.762)
+          )
+          (stroke
+            (width 0.508)
+            (type default)
+          )
+          (fill
+            (type none)
+          )
+        )
+        (polyline
+          (pts
+            (xy -2.032 -0.762) (xy 2.032 -0.762)
+          )
+          (stroke
+            (width 0.508)
+            (type default)
+          )
+          (fill
+            (type none)
+          )
+        )
+      )
+      (symbol "C_1_1"
+        (pin passive line
+          (at 0 3.81 270)
+          (length 2.794)
+          (name ""
+            (effects
+              (font
+                (size 1.27 1.27)
+              )
+            )
+          )
+          (number "1"
+            (effects
+              (font
+                (size 1.27 1.27)
+              )
+            )
+          )
+        )
+        (pin passive line
+          (at 0 -3.81 90)
+          (length 2.794)
+          (name ""
+            (effects
+              (font
+                (size 1.27 1.27)
+              )
+            )
+          )
+          (number "2"
+            (effects
+              (font
+                (size 1.27 1.27)
+              )
+            )
+          )
+        )
+      )
+      (embedded_fonts no)
+    )
+    (symbol "ProtoFlow:DHT" (pin_names (offset 0.508)) (exclude_from_sim no) (in_bom yes) (on_board yes) (property "Reference" "U" (at 0 0 0) (effects (font (size 1.27 1.27)))) (property "Value" "DHT11" (at 0 0 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes))) (symbol "DHT_0_1" (rectangle (start -7.62 5.08) (end 7.62 -2.54) (stroke (width 0.254) (type default)) (fill (type background)))) (symbol "DHT_1_1" (pin passive line (at -10.16 2.54 0) (length 2.54) (name "DATA" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27))))) (pin passive line (at -10.16 0 0) (length 2.54) (name "NC" (effects (font (size 1.27 1.27)))) (number "3" (effects (font (size 1.27 1.27))))) (pin power_in line (at 0 7.62 270) (length 2.54) (name "VDD" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27))))) (pin power_in line (at 0 -5.08 90) (length 2.54) (name "GND" (effects (font (size 1.27 1.27)))) (number "4" (effects (font (size 1.27 1.27)))))) (embedded_fonts no))
+    (symbol "ProtoFlow:DIODE" (pin_names (offset 0.508)) (exclude_from_sim no) (in_bom yes) (on_board yes) (property "Reference" "D" (at 0 0 0) (effects (font (size 1.27 1.27)))) (property "Value" "1N4148W" (at 0 0 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes))) (symbol "DIODE_0_1" (rectangle (start -7.62 5.08) (end 7.62 -2.54) (stroke (width 0.254) (type default)) (fill (type background)))) (symbol "DIODE_1_1" (pin passive line (at 0 7.62 270) (length 2.54) (name "K" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27))))) (pin passive line (at 0 -5.08 90) (length 2.54) (name "A" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))))) (embedded_fonts no))
+    (symbol "ProtoFlow:ISP" (pin_names (offset 0.508)) (exclude_from_sim no) (in_bom yes) (on_board yes) (property "Reference" "H" (at 0 0 0) (effects (font (size 1.27 1.27)))) (property "Value" "PZ254V-12-6P" (at 0 0 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes))) (symbol "ISP_0_1" (rectangle (start -7.62 5.08) (end 7.62 -5.08) (stroke (width 0.254) (type default)) (fill (type background)))) (symbol "ISP_1_1" (pin passive line (at -10.16 2.54 0) (length 2.54) (name "1" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27))))) (pin passive line (at -10.16 0 0) (length 2.54) (name "3" (effects (font (size 1.27 1.27)))) (number "3" (effects (font (size 1.27 1.27))))) (pin passive line (at -10.16 -2.54 0) (length 2.54) (name "5" (effects (font (size 1.27 1.27)))) (number "5" (effects (font (size 1.27 1.27))))) (pin passive line (at 10.16 2.54 180) (length 2.54) (name "2" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27))))) (pin passive line (at 10.16 0 180) (length 2.54) (name "4" (effects (font (size 1.27 1.27)))) (number "4" (effects (font (size 1.27 1.27))))) (pin passive line (at 10.16 -2.54 180) (length 2.54) (name "6" (effects (font (size 1.27 1.27)))) (number "6" (effects (font (size 1.27 1.27)))))) (embedded_fonts no))
+    (symbol "ProtoFlow:MCU" (pin_names (offset 0.508)) (exclude_from_sim no) (in_bom yes) (on_board yes) (property "Reference" "U" (at 0 0 0) (effects (font (size 1.27 1.27)))) (property "Value" "ATTINY85-20SU" (at 0 0 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes))) (symbol "MCU_0_1" (rectangle (start -48.26 12.7) (end 48.26 -10.16) (stroke (width 0.254) (type default)) (fill (type background)))) (symbol "MCU_1_1" (pin passive line (at -50.8 5.08 0) (length 2.54) (name "PB5(PCINT5/RESET/ADC0/DW)" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27))))) (pin passive line (at -50.8 2.54 0) (length 2.54) (name "PB2(SCK/USCK/SCL/ADC1/T0/INT0/PCINT2)" (effects (font (size 1.27 1.27)))) (number "7" (effects (font (size 1.27 1.27))))) (pin passive line (at -50.8 0 0) (length 2.54) (name "PB1(MISO/DO/AIN1/OC0B/OC1A/PCINT1)" (effects (font (size 1.27 1.27)))) (number "6" (effects (font (size 1.27 1.27))))) (pin passive line (at -50.8 -2.54 0) (length 2.54) (name "PB0(MOSI/DI/SDA/AIN0/OC0A/OC1A/AREF/PCINT0)" (effects (font (size 1.27 1.27)))) (number "5" (effects (font (size 1.27 1.27))))) (pin passive line (at 50.8 5.08 180) (length 2.54) (name "PB3(PCINT3/XTAL1/CLKI/OC1B/ADC3)" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27))))) (pin passive line (at 50.8 0 180) (length 2.54) (name "PB4(PCINT4/XTAL2/CLKO/OC1B/ADC2)" (effects (font (size 1.27 1.27)))) (number "3" (effects (font (size 1.27 1.27))))) (pin power_in line (at 0 15.24 270) (length 2.54) (name "VCC" (effects (font (size 1.27 1.27)))) (number "8" (effects (font (size 1.27 1.27))))) (pin power_in line (at 0 -12.7 90) (length 2.54) (name "GND" (effects (font (size 1.27 1.27)))) (number "4" (effects (font (size 1.27 1.27)))))) (embedded_fonts no))
+    (symbol "ProtoFlow:MOS" (pin_names (offset 0.508)) (exclude_from_sim no) (in_bom yes) (on_board yes) (property "Reference" "U" (at 0 0 0) (effects (font (size 1.27 1.27)))) (property "Value" "2N7002K" (at 0 0 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes))) (symbol "MOS_0_1" (rectangle (start -7.62 2.54) (end 7.62 -2.54) (stroke (width 0.254) (type default)) (fill (type background)))) (symbol "MOS_1_1" (pin passive line (at -10.16 0 0) (length 2.54) (name "G" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27))))) (pin passive line (at 0 5.08 270) (length 2.54) (name "D" (effects (font (size 1.27 1.27)))) (number "3" (effects (font (size 1.27 1.27))))) (pin passive line (at 0 -5.08 90) (length 2.54) (name "S" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))))) (embedded_fonts no))
+    (symbol "ProtoFlow:R" (pin_numbers (hide yes)) (pin_names (offset 0.508) (hide yes)) (exclude_from_sim no) (in_bom yes) (on_board yes) (property "Reference" "R" (at 0 0 0) (effects (font (size 1.27 1.27)))) (property "Value" "R" (at 0 0 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "Resistor" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes))) (symbol "R_0_1" (rectangle (start -1.016 -2.54) (end 1.016 2.54) (stroke (width 0.254) (type default)) (fill (type none)))) (symbol "R_1_1" (pin passive line (at 0 3.81 270) (length 1.27) (name "~" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27))))) (pin passive line (at 0 -3.81 90) (length 1.27) (name "~" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))))) (embedded_fonts no))
+    (symbol "ProtoFlow:RELAY" (pin_names hide) (in_bom yes) (on_board yes) (property
+      "Reference"
+      "K"
+      (id 0)
+      (at 0 12.70 0)
+      (effects (font (size 1.27 1.27) ) )
+    ) (property
+      "Value"
+      "G5LE-14 5VDC"
+      (id 1)
+      (at 0 -12.70 0)
+      (effects (font (size 1.27 1.27) ) )
+    ) (property
+      "ki_keywords"
+      "Power Relays"
+      (id 8)
+      (at 0 -27.94 0)
+      (effects (font (size 1.27 1.27) ) hide)
+    ) (symbol "RELAY_0_1"
+      (rectangle
+        (start -5.08 5.08)
+        (end 7.62 -5.08)
+        (stroke (width 0) (type default))
+        (fill (type background))
+      )
+      (arc
+        (start -2.47 -1.02)
+        (mid -3.56 -2.03)
+        (end -2.47 -3.04)
+        (stroke (width 0) (type default))
+        (fill (type none))
+      )
+      (arc
+        (start -2.47 1.13)
+        (mid -3.56 0.12)
+        (end -2.47 -0.89)
+        (stroke (width 0) (type default))
+        (fill (type none))
+      )
+      (arc
+        (start -2.47 3.28)
+        (mid -3.56 2.27)
+        (end -2.47 1.26)
+        (stroke (width 0) (type default))
+        (fill (type none))
+      )
+      (polyline
+        (pts
+          (xy -2.54 3.30) (xy -2.54 5.08)
+        )
+        (stroke (width 0) (type default))
+        (fill (type none))
+      )
+      (polyline
+        (pts
+          (xy -2.54 -3.05) (xy -2.54 -5.08)
+        )
+        (stroke (width 0) (type default))
+        (fill (type none))
+      )
+      (polyline
+        (pts
+          (xy 5.08 5.08) (xy 5.08 1.78)
+        )
+        (stroke (width 0) (type default))
+        (fill (type none))
+      )
+      (polyline
+        (pts
+          (xy 5.08 -5.08) (xy 5.08 -1.78)
+        )
+        (stroke (width 0) (type default))
+        (fill (type none))
+      )
+      (polyline
+        (pts
+          (xy -5.08 -0.00) (xy 3.56 -0.00) (xy 6.60 2.03)
+        )
+        (stroke (width 0) (type default))
+        (fill (type none))
+      )
+      (polyline
+        (pts
+          (xy 5.08 -1.78) (xy 5.08 -0.25) (xy 4.83 -1.27)
+        )
+        (stroke (width 0) (type default))
+        (fill (type none))
+      )
+      (polyline
+        (pts
+          (xy 5.08 -0.25) (xy 5.33 -1.27)
+        )
+        (stroke (width 0) (type default))
+        (fill (type none))
+      )
+      (pin passive line
+        (at -7.62 0.00 0)
+        (length 2.54)
+        (name "1" (effects (font (size 1.27 1.27))))
+        (number "1" (effects (font (size 1.27 1.27))))
+      )
+      (pin passive line
+        (at -2.54 -7.62 90)
+        (length 2.54)
+        (name "2" (effects (font (size 1.27 1.27))))
+        (number "2" (effects (font (size 1.27 1.27))))
+      )
+      (pin passive line
+        (at 5.08 -7.62 90)
+        (length 2.54)
+        (name "3" (effects (font (size 1.27 1.27))))
+        (number "3" (effects (font (size 1.27 1.27))))
+      )
+      (pin passive line
+        (at 5.08 7.62 270)
+        (length 2.54)
+        (name "4" (effects (font (size 1.27 1.27))))
+        (number "4" (effects (font (size 1.27 1.27))))
+      )
+      (pin passive line
+        (at -2.54 7.62 270)
+        (length 2.54)
+        (name "5" (effects (font (size 1.27 1.27))))
+        (number "5" (effects (font (size 1.27 1.27))))
+      )
+    ) (property "Footprint" "ProtoFlow_Parts:RELAY-TH_G5LE-14-XX" (at 0.0 -15.24 0.0) (show_name no) (do_not_autoplace no) (effects (font  (size 1.27 1.27)  )  hide) (id 2)) (property "LCSC Part" "C116963" (at 0.0 -25.4 0.0) (show_name no) (do_not_autoplace no) (effects (font  (size 1.27 1.27)  )  hide) (id 6)) (property "MPN" "G5LE-14-DC5" (at 0.0 -22.86 0.0) (show_name no) (do_not_autoplace no) (effects (font  (size 1.27 1.27)  )  hide) (id 5)) (property "Manufacturer" "OMRON(欧姆龙)" (at 0.0 -20.32 0.0) (show_name no) (do_not_autoplace no) (effects (font  (size 1.27 1.27)  )  hide) (id 4)) (property "Datasheet" "https://lcsc.com/product-detail/Relays_OMRON_G5LE-14-5VDC_G5LE-14-5VDC_C116963.html" (at 0.0 -17.78 0.0) (show_name no) (do_not_autoplace no) (effects (font  (size 1.27 1.27)  )  hide) (id 3)))
+    (symbol "ProtoFlow:TERM" (pin_names (offset 0.508)) (exclude_from_sim no) (in_bom yes) (on_board yes) (property "Reference" "P" (at 0 0 0) (effects (font (size 1.27 1.27)))) (property "Value" "WJ500V-5.08-2P" (at 0 0 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes))) (symbol "TERM_0_1" (rectangle (start -7.62 5.08) (end 7.62 -2.54) (stroke (width 0.254) (type default)) (fill (type background)))) (symbol "TERM_1_1" (pin passive line (at -10.16 2.54 0) (length 2.54) (name "1" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27))))) (pin passive line (at -10.16 0 0) (length 2.54) (name "2" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))))) (embedded_fonts no))
+    (symbol "power:+5V" (power) (pin_numbers (hide yes)) (pin_names (offset 0) (hide yes)) (exclude_from_sim no) (in_bom yes) (on_board yes) (property "Reference" "#PWR" (at 0 -3.81 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "+5V" (at 0 3.556 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "Power symbol creates a global label with name \"+5V\"" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "ki_keywords" "global power" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (symbol "+5V_0_1" (polyline (pts (xy -0.762 1.27) (xy 0 2.54)) (stroke (width 0) (type default)) (fill (type none))) (polyline (pts (xy 0 2.54) (xy 0.762 1.27)) (stroke (width 0) (type default)) (fill (type none))) (polyline (pts (xy 0 0) (xy 0 2.54)) (stroke (width 0) (type default)) (fill (type none)))) (symbol "+5V_1_1" (pin power_in line (at 0 0 90) (length 0) (name "" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))) (embedded_fonts no))
+    (symbol "power:GND" (power) (pin_numbers (hide yes)) (pin_names (offset 0) (hide yes)) (exclude_from_sim no) (in_bom yes) (on_board yes) (property "Reference" "#PWR" (at 0 -6.35 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "GND" (at 0 -3.81 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "Power symbol creates a global label with name \"GND\" , ground" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "ki_keywords" "global power" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (symbol "GND_0_1" (polyline (pts (xy 0 0) (xy 0 -1.27) (xy 1.27 -1.27) (xy 0 -2.54) (xy -1.27 -1.27) (xy 0 -1.27)) (stroke (width 0) (type default)) (fill (type none)))) (symbol "GND_1_1" (pin power_in line (at 0 0 270) (length 0) (name "" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))) (embedded_fonts no))
+    (symbol "power:PWR_FLAG" (power) (pin_numbers (hide yes)) (pin_names (offset 0) (hide yes)) (exclude_from_sim no) (in_bom yes) (on_board yes) (property "Reference" "#FLG" (at 0 1.905 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Value" "PWR_FLAG" (at 0 3.81 0) (show_name no) (do_not_autoplace no) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "Special symbol for telling ERC where power comes from" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (property "ki_keywords" "flag power" (at 0 0 0) (show_name no) (do_not_autoplace no) (hide yes) (effects (font (size 1.27 1.27)))) (symbol "PWR_FLAG_0_0" (pin power_out line (at 0 0 90) (length 0) (name "" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))) (symbol "PWR_FLAG_0_1" (polyline (pts (xy 0 0) (xy 0 1.27) (xy -1.016 1.905) (xy 0 2.54) (xy 1.016 1.905) (xy 0 1.27)) (stroke (width 0) (type default)) (fill (type none)))) (embedded_fonts no))
+  )
+  (rectangle (start 93.98 20.32) (end 292.1 109.22) (stroke (width 0.3) (type dash) (color 130 0 170 1)) (fill (type none)) (uuid "55bd7fed-5614-5da8-9fa4-3a09d3e6b4ae"))
+  (text "ATtiny85 AND ISP" (exclude_from_sim no) (at 95.25 24.13 0) (effects (font (size 2 2) (bold yes) (color 130 0 170 1)) (justify left bottom)) (uuid "587fc7da-4881-5c39-b36a-a575aed74ccc"))
+  (rectangle (start 20.32 20.32) (end 83.82 60.96) (stroke (width 0.3) (type dash) (color 200 0 0 1)) (fill (type none)) (uuid "9e4f6402-89db-5dd7-ab36-bc3e26cc2625"))
+  (text "5 V INPUT" (exclude_from_sim no) (at 21.59 24.13 0) (effects (font (size 2 2) (bold yes) (color 200 0 0 1)) (justify left bottom)) (uuid "f1aa9633-a366-5071-b202-078fe63507d8"))
+  (rectangle (start 20.32 119.38) (end 93.98 177.8) (stroke (width 0.3) (type dash) (color 0 140 60 1)) (fill (type none)) (uuid "12e384f0-5004-5476-8c0f-6e9fb3196173"))
+  (text "DHT11 SENSOR" (exclude_from_sim no) (at 21.59 123.19 0) (effects (font (size 2 2) (bold yes) (color 0 140 60 1)) (justify left bottom)) (uuid "17cd79a5-b0bd-5d9c-9270-355e852f9c83"))
+  (rectangle (start 104.14 119.38) (end 220.98 220.98) (stroke (width 0.3) (type dash) (color 0 90 200 1)) (fill (type none)) (uuid "acf56c2f-60a6-5b8c-bddb-c5e3ad53c837"))
+  (text "HEATER RELAY (12 V DC ONLY)" (exclude_from_sim no) (at 105.41 123.19 0) (effects (font (size 2 2) (bold yes) (color 0 90 200 1)) (justify left bottom)) (uuid "5d3c9ab2-2772-547d-8721-22891f339d1a"))
+  (text "External 12 V heater supply and series high-limit thermostat + fuse required." (exclude_from_sim no) (at 106.68 216.4 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "bf133747-fb3c-51f6-a150-920b07b94642"))
+  (text "Relay pinout and DC rating must be independently verified before energizing." (exclude_from_sim no) (at 106.68 218.94 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "90206190-3d1d-5862-8353-5c69a334165e"))
+  (wire (pts (xy 167.64 66.04) (xy 167.64 53.34)) (stroke (width 0) (type default)) (uuid "1afece22-cd43-5ddd-80c9-54bcf7f8a7df"))
+  (wire (pts (xy 167.64 53.34) (xy 154.94 53.34)) (stroke (width 0) (type default)) (uuid "94579215-d5e9-5b47-aac0-7db926791191"))
+  (wire (pts (xy 132.08 45.72) (xy 132.08 49.53)) (stroke (width 0) (type default)) (uuid "b7dbba22-7d48-5bcd-b823-82be5574d3e3"))
+  (wire (pts (xy 116.84 76.2) (xy 114.3 76.2)) (stroke (width 0) (type default)) (uuid "3a626c5e-43fc-510a-95d3-c46614fd3e2a"))
+  (wire (pts (xy 116.84 78.74) (xy 114.3 78.74)) (stroke (width 0) (type default)) (uuid "d40959b6-27b6-54ca-a6cd-6cabe1c370ce"))
+  (wire (pts (xy 116.84 81.28) (xy 114.3 81.28)) (stroke (width 0) (type default)) (uuid "c1e91c5e-3231-5986-be4b-0efde13f3344"))
+  (wire (pts (xy 116.84 83.82) (xy 114.3 83.82)) (stroke (width 0) (type default)) (uuid "77d0dace-a63a-5305-be2a-a75b0ac8c245"))
+  (wire (pts (xy 218.44 76.2) (xy 220.98 76.2)) (stroke (width 0) (type default)) (uuid "e8b79fed-8496-55e9-8a4d-64dbcfd5ea50"))
+  (wire (pts (xy 218.44 81.28) (xy 220.98 81.28)) (stroke (width 0) (type default)) (uuid "8c3503c1-e522-5eab-ac9d-3eed4e351e3d"))
+  (wire (pts (xy 251.46 78.74) (xy 248.92 78.74)) (stroke (width 0) (type default)) (uuid "33676f4f-b01e-5278-a357-7b854ab65c49"))
+  (wire (pts (xy 271.78 78.74) (xy 274.32 78.74)) (stroke (width 0) (type default)) (uuid "c57988e2-3215-5b1c-99eb-67a8c9f68c00"))
+  (wire (pts (xy 251.46 81.28) (xy 248.92 81.28)) (stroke (width 0) (type default)) (uuid "3278b23d-e0e8-5253-b621-364bede174af"))
+  (wire (pts (xy 271.78 81.28) (xy 274.32 81.28)) (stroke (width 0) (type default)) (uuid "773daee9-aded-52fb-af9d-85e42c96b93b"))
+  (wire (pts (xy 251.46 83.82) (xy 248.92 83.82)) (stroke (width 0) (type default)) (uuid "8dc0c348-04ef-5242-a5ba-5c45927330a7"))
+  (wire (pts (xy 271.78 83.82) (xy 274.32 83.82)) (stroke (width 0) (type default)) (uuid "2819a954-98a6-5085-b76f-ec20bc94700e"))
+  (junction (at 167.64 53.34) (diameter 0) (color 0 0 0 0) (uuid "26d07a32-4d19-594e-99bf-2462745d766f"))
+  (label "RESET" (at 114.3 76.2 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "29f35af6-9e8b-5758-b51c-311a2211660c"))
+  (label "PGM_CLK" (at 114.3 78.74 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "bc736424-66fe-5ae1-b8e9-65a6cd3af889"))
+  (label "PGM_OUT" (at 114.3 81.28 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "ab03d91c-2a16-5753-9b07-bf6f30a6f828"))
+  (label "PGM_IN" (at 114.3 83.82 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "9435932f-aa00-52b5-8f0e-00cbaddbaf40"))
+  (label "DHT_DATA" (at 220.98 76.2 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "45d01871-93a0-50d6-b72e-5b8f56b74426"))
+  (label "HEAT_EN" (at 220.98 81.28 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "fede8ffa-770b-5982-8cf5-5e421698ab5d"))
+  (label "PGM_OUT" (at 248.92 78.74 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "bd2800e8-c584-5207-a029-dd3802f3e61d"))
+  (label "PGM_CLK" (at 248.92 81.28 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "d3319ec2-1b56-59cf-9c75-dcd29953b8f5"))
+  (label "PGM_IN" (at 274.32 81.28 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "4a9a23f4-9894-5aa1-803d-82271dc95eb8"))
+  (label "RESET" (at 248.92 83.82 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "7a42ad3f-4d9c-55f6-ae20-7a4325d2f06a"))
+  (label "RESET" (at 132.08 49.53 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "6ab9f4f0-e8a6-58ee-8cf1-efb851026665"))
+  (wire (pts (xy 35.56 43.18) (xy 33.02 43.18)) (stroke (width 0) (type default)) (uuid "6eba670e-b0e3-5b0e-b08f-162f6bc67df6"))
+  (wire (pts (xy 35.56 45.72) (xy 33.02 45.72)) (stroke (width 0) (type default)) (uuid "f9c06102-8cf4-5bf8-8513-65dc66aa775d"))
+  (wire (pts (xy 63.5 38.1) (xy 68.58 38.1)) (stroke (width 0) (type default)) (uuid "dcf3a648-f67b-5994-8e64-2f7e38db56ca"))
+  (wire (pts (xy 63.5 45.72) (xy 68.58 45.72)) (stroke (width 0) (type default)) (uuid "926b74a6-604f-5ee5-8e18-56f9c304c776"))
+  (junction (at 63.5 38.1) (diameter 0) (color 0 0 0 0) (uuid "9e562c17-cf08-51cb-a7c2-5f46a0ff0777"))
+  (junction (at 63.5 45.72) (diameter 0) (color 0 0 0 0) (uuid "aefbc1c4-806c-500b-a280-e18f441376f6"))
+  (wire (pts (xy 60.96 149.86) (xy 60.96 137.16)) (stroke (width 0) (type default)) (uuid "f5cfbb7a-0e57-50c4-b85c-dd386cbce5ba"))
+  (wire (pts (xy 60.96 137.16) (xy 73.66 137.16)) (stroke (width 0) (type default)) (uuid "5a817e48-3130-5f0d-b156-71ebe9709cf9"))
+  (wire (pts (xy 40.64 152.4) (xy 40.64 154.94)) (stroke (width 0) (type default)) (uuid "53a6bb14-b712-5b43-a164-ff4bd6b901a4"))
+  (wire (pts (xy 40.64 154.94) (xy 40.64 156.21)) (stroke (width 0) (type default)) (uuid "7739c8d4-65b8-5377-a7ce-e7301e77c3e8"))
+  (wire (pts (xy 50.8 154.94) (xy 40.64 154.94)) (stroke (width 0) (type default)) (uuid "9a1cc70d-80d2-56de-a967-742e6ae8f6fb"))
+  (junction (at 60.96 137.16) (diameter 0) (color 0 0 0 0) (uuid "b9a61faa-7ec2-5095-ac12-c28be6a4f000"))
+  (junction (at 40.64 154.94) (diameter 0) (color 0 0 0 0) (uuid "52675ebc-3bea-5af9-a9a9-cd7bdc69dc5a"))
+  (label "DHT_DATA" (at 40.64 154.94 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "6a3b7028-25ce-5c32-8d2a-659331949ea8"))
+  (label "DHT_DATA" (at 40.64 156.21 270) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "8ea96014-bba7-5e50-ba85-2305dc5f55ba"))
+  (no_connect (at 50.8 157.48) (uuid "c29146f6-0398-5247-91d1-6d0ac8a8f5b3"))
+  (wire (pts (xy 116.84 170.18) (xy 116.84 173.99)) (stroke (width 0) (type default)) (uuid "3b05fca2-1ffc-52d3-b966-32b7fd664010"))
+  (wire (pts (xy 116.84 181.61) (xy 116.84 185.42)) (stroke (width 0) (type default)) (uuid "63547694-2c02-551b-8d9a-dd0c8ab3a6bf"))
+  (wire (pts (xy 116.84 185.42) (xy 116.84 189.23)) (stroke (width 0) (type default)) (uuid "abd842f2-1d1a-5f10-8b3e-1b59c1d08bcc"))
+  (wire (pts (xy 144.78 144.78) (xy 142.24 144.78)) (stroke (width 0) (type default)) (uuid "07b2f820-1719-5d47-ac88-e1f62cf42d65"))
+  (wire (pts (xy 157.48 152.4) (xy 157.48 154.94)) (stroke (width 0) (type default)) (uuid "948cdf4e-9615-5147-964e-9700a5c3daad"))
+  (wire (pts (xy 139.7 172.72) (xy 137.16 172.72)) (stroke (width 0) (type default)) (uuid "73e977e2-0aee-51b3-a6af-f19ac628f4d6"))
+  (wire (pts (xy 175.26 165.1) (xy 175.26 167.64)) (stroke (width 0) (type default)) (uuid "1f6f440b-df65-5fbb-9e92-87e5830c7f9c"))
+  (wire (pts (xy 190.5 142.24) (xy 187.96 142.24)) (stroke (width 0) (type default)) (uuid "73856eb4-493d-51c9-ad1d-6da879c25502"))
+  (wire (pts (xy 190.5 144.78) (xy 187.96 144.78)) (stroke (width 0) (type default)) (uuid "6536c663-7343-5714-a0c2-0da489d4ce8c"))
+  (wire (pts (xy 149.86 152.4) (xy 149.86 160.02)) (stroke (width 0) (type default)) (uuid "451f2619-592d-5825-9112-c1416c34c247"))
+  (wire (pts (xy 149.86 160.02) (xy 149.86 167.64)) (stroke (width 0) (type default)) (uuid "ff523c81-ce3a-5ed9-8d8c-aa608e619626"))
+  (junction (at 116.84 185.42) (diameter 0) (color 0 0 0 0) (uuid "14abee77-c6df-5466-9c52-231bf66cbcbf"))
+  (junction (at 149.86 160.02) (diameter 0) (color 0 0 0 0) (uuid "6a909ae3-560e-501c-8472-379911412326"))
+  (label "HEATER_COM" (at 142.24 144.78 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "7378ac73-2c35-5775-8a0b-6c4306ba6d44"))
+  (label "HEATER_NO" (at 157.48 154.94 270) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "7f518d47-d6a6-50c4-ae50-8932e9261803"))
+  (label "GATE" (at 137.16 172.72 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "eedef92d-4120-5952-ba63-058d40e3035b"))
+  (label "COIL_LOW" (at 175.26 167.64 270) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "5d8643a5-3ea4-5f9f-a57c-115aa2d9c52f"))
+  (label "HEATER_COM" (at 187.96 142.24 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "f1fdaa34-b59b-5bb5-9863-1017bbf0704e"))
+  (label "HEATER_NO" (at 187.96 144.78 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "9a2361f7-c252-59af-8370-ae06b617f326"))
+  (label "HEAT_EN" (at 116.84 170.18 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "3e624215-8bb7-50c5-872c-0f3b626eb43a"))
+  (label "GATE" (at 116.84 185.42 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "16450b17-2636-5e02-be12-88c43f840f95"))
+  (label "COIL_LOW" (at 149.86 160.02 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "9297db63-5ebc-5361-9828-8d5861242cdd"))
+  (no_connect (at 157.48 137.16) (uuid "18b184d0-6079-5ffa-9470-8e4d06683470"))
+  (symbol (lib_id "power:+5V") (at 167.64 53.34 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "b578de47-c24d-5913-b9ac-296a48dfd624") (property "Reference" "#PWR01" (at 167.64 53.34 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "+5V" (at 167.64 49.784 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 167.64 53.34 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 167.64 53.34 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 167.64 53.34 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "b07b3bd0-d5d4-5ef7-b324-e46721665d3d")) (instances (project "Poultry heater" (path "/969f532d-927f-4ae4-8a7c-ad1bcfa9db42" (reference "#PWR01") (unit 1)))))
+  (symbol (lib_id "power:GND") (at 154.94 60.96 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "ba8513de-6b46-53f1-8080-fd54da4e936f") (property "Reference" "#PWR02" (at 154.94 60.96 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "GND" (at 154.94 64.77 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 154.94 60.96 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 154.94 60.96 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 154.94 60.96 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "18b1ce95-2995-5925-b803-737ffee99761")) (instances (project "Poultry heater" (path "/969f532d-927f-4ae4-8a7c-ad1bcfa9db42" (reference "#PWR02") (unit 1)))))
+  (symbol (lib_id "power:+5V") (at 132.08 38.1 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "cd0c470d-97d3-55fb-8014-024b07d239b6") (property "Reference" "#PWR03" (at 132.08 38.1 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "+5V" (at 132.08 34.544 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 132.08 38.1 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 132.08 38.1 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 132.08 38.1 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "a827fbf0-d931-5b10-8eeb-3f82bf25fadf")) (instances (project "Poultry heater" (path "/969f532d-927f-4ae4-8a7c-ad1bcfa9db42" (reference "#PWR03") (unit 1)))))
+  (symbol (lib_id "power:GND") (at 167.64 93.98 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "d5fe2b89-ddb0-5702-9e81-9a129aa0b950") (property "Reference" "#PWR04" (at 167.64 93.98 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "GND" (at 167.64 97.79 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 167.64 93.98 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 167.64 93.98 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 167.64 93.98 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "f4093fc8-b4f7-5d19-a30e-df71b2ff98a5")) (instances (project "Poultry heater" (path "/969f532d-927f-4ae4-8a7c-ad1bcfa9db42" (reference "#PWR04") (unit 1)))))
+  (symbol (lib_id "power:+5V") (at 274.32 78.74 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "5046e162-5a16-5eb5-90ce-b2f5a04e6fcd") (property "Reference" "#PWR05" (at 274.32 78.74 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "+5V" (at 274.32 75.184 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 274.32 78.74 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 274.32 78.74 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 274.32 78.74 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "4b79d2d0-8b4e-5384-a972-f77ce298a553")) (instances (project "Poultry heater" (path "/969f532d-927f-4ae4-8a7c-ad1bcfa9db42" (reference "#PWR05") (unit 1)))))
+  (symbol (lib_id "power:GND") (at 274.32 83.82 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "d1172f91-9aba-5b59-96bb-6fb44af61d50") (property "Reference" "#PWR06" (at 274.32 83.82 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "GND" (at 274.32 87.63 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 274.32 83.82 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 274.32 83.82 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 274.32 83.82 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "72ae887a-6c89-5101-9342-1386addbec49")) (instances (project "Poultry heater" (path "/969f532d-927f-4ae4-8a7c-ad1bcfa9db42" (reference "#PWR06") (unit 1)))))
+  (symbol (lib_id "ProtoFlow:MCU") (at 167.64 81.28 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "2d62dc76-af46-5568-a226-bd838c8d182b") (property "Reference" "U1" (at 120.777 67.056 0) (effects (font (size 1.27 1.27)))) (property "Value" "ATTINY85-20SU" (at 127 92.964 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "ProtoFlow_Parts:SOIC-8_L5.3-W5.3-P1.27-LS8.0-BL" (at 167.64 81.28 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "https://www.lcsc.com/datasheet/C31540447.pdf" (at 167.64 81.28 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 167.64 81.28 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "LCSC" "C31540447" (at 167.64 81.28 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "MPN" "ATTINY85-20SU" (at 167.64 81.28 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Manufacturer" "MICROCHIP(美国微芯)" (at 167.64 81.28 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "b83da1ff-211c-52b5-9e19-a5545ff5f6ff")) (pin "7" (uuid "600d0ef5-05c6-5bdf-9b17-79f20901ef1f")) (pin "6" (uuid "7f6ae13e-106c-5a22-ab30-53a0bbd0345b")) (pin "5" (uuid "e58f2ff0-ab68-577b-ac81-8545895486a6")) (pin "2" (uuid "c4349209-dbdd-5eed-98eb-7f3a916f085a")) (pin "3" (uuid "e796dfbc-32a9-54ae-905b-937966164dba")) (pin "8" (uuid "084803c2-b558-5a51-b3f6-8666b2d8fc09")) (pin "4" (uuid "2f38c0d4-7e1a-5fdb-86f8-1240a4bec103")) (instances (project "Poultry heater" (path "/969f532d-927f-4ae4-8a7c-ad1bcfa9db42" (reference "U1") (unit 1)))))
+  (symbol (lib_id "ProtoFlow:ISP") (at 261.62 81.28 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "47d893e5-6725-5f63-861a-78f492fb37c3") (property "Reference" "J2" (at 255.27 74.676 0) (effects (font (size 1.27 1.27)))) (property "Value" "PZ254V-12-6P" (at 261.747 87.884 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "ProtoFlow_Parts:HDR-TH_6P-P2.54-V-M-R2-C3-S2.54" (at 261.62 81.28 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "https://lcsc.com/product-detail/Pin-Header-Female-Header_XFCN-PZ254V-12-6P_C492420.html" (at 261.62 81.28 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 261.62 81.28 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "LCSC" "C492420" (at 261.62 81.28 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "MPN" "PZ254V-12-6P" (at 261.62 81.28 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Manufacturer" "XFCN(兴飞)" (at 261.62 81.28 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "6df9f41c-1f44-5f3a-bfe5-e113521092fa")) (pin "3" (uuid "267585bf-bc99-507a-b3fe-2e7cfb63832f")) (pin "5" (uuid "3ee02c1c-7fe9-5ee1-957f-0631410a2a05")) (pin "2" (uuid "4d6ed2ec-5e35-5ca2-ac16-124e3d3c085b")) (pin "4" (uuid "2fd27ad6-a139-5f39-a8cf-31f36706c6aa")) (pin "6" (uuid "83800ba9-b224-5f3e-9bfd-f68b3deb460d")) (instances (project "Poultry heater" (path "/969f532d-927f-4ae4-8a7c-ad1bcfa9db42" (reference "J2") (unit 1)))))
+  (symbol (lib_id "Device:C") (at 154.94 57.15 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "fa92b692-a347-5717-ab6d-04ff5c1a3b0c") (property "Reference" "C2" (at 159.258 56.261 0) (effects (font (size 1.27 1.27)))) (property "Value" "100nF" (at 160.909 58.039 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Capacitor_SMD:C_0603_1608Metric" (at 154.94 57.15 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 154.94 57.15 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "Unpolarized capacitor" (at 154.94 57.15 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "LCSC" "C14663" (at 154.94 57.15 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "57ef8cf9-fd9c-5d09-bfbd-46da898a2362")) (pin "2" (uuid "57cd6ca1-7f87-5951-b1c6-17b28b9fd8a7")) (instances (project "Poultry heater" (path "/969f532d-927f-4ae4-8a7c-ad1bcfa9db42" (reference "C2") (unit 1)))))
+  (symbol (lib_id "ProtoFlow:R") (at 132.08 41.91 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "dbab0ce4-f84f-5f61-81b3-d25088e82a01") (property "Reference" "R1" (at 135.382 41.021 0) (effects (font (size 1.27 1.27)))) (property "Value" "10k" (at 135.89 42.799 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 132.08 41.91 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 132.08 41.91 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "Resistor" (at 132.08 41.91 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "LCSC" "C25804" (at 132.08 41.91 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "94513817-6832-5a9f-8b59-42f0cf2ebbba")) (pin "2" (uuid "6a5917f7-7f8e-57e8-98a6-cd8398e22363")) (instances (project "Poultry heater" (path "/969f532d-927f-4ae4-8a7c-ad1bcfa9db42" (reference "R1") (unit 1)))))
+  (symbol (lib_id "power:+5V") (at 63.5 38.1 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "135401bd-c3e7-54af-ae6b-cf4d1a40936e") (property "Reference" "#PWR07" (at 63.5 38.1 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "+5V" (at 63.5 34.544 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 63.5 38.1 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 63.5 38.1 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 63.5 38.1 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "8a139019-4d3b-5e92-8354-30a4759c9f21")) (instances (project "Poultry heater" (path "/969f532d-927f-4ae4-8a7c-ad1bcfa9db42" (reference "#PWR07") (unit 1)))))
+  (symbol (lib_id "power:GND") (at 63.5 45.72 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "bea437ca-df1a-5ac3-a672-dd52a5708173") (property "Reference" "#PWR08" (at 63.5 45.72 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "GND" (at 63.5 49.53 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 63.5 45.72 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 63.5 45.72 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 63.5 45.72 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "a5bca7b9-5d21-59d5-8db0-9f87cea26e27")) (instances (project "Poultry heater" (path "/969f532d-927f-4ae4-8a7c-ad1bcfa9db42" (reference "#PWR08") (unit 1)))))
+  (symbol (lib_id "power:+5V") (at 33.02 43.18 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "20fd948a-6091-5b87-8f75-b1ac82a9544c") (property "Reference" "#PWR09" (at 33.02 43.18 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "+5V" (at 33.02 39.624 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 33.02 43.18 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 33.02 43.18 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 33.02 43.18 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "516e97cb-5316-511f-a28f-82e031311d73")) (instances (project "Poultry heater" (path "/969f532d-927f-4ae4-8a7c-ad1bcfa9db42" (reference "#PWR09") (unit 1)))))
+  (symbol (lib_id "power:GND") (at 33.02 45.72 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "2dce206b-5d0a-54a2-b13c-193b642b975c") (property "Reference" "#PWR10" (at 33.02 45.72 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "GND" (at 33.02 49.53 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 33.02 45.72 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 33.02 45.72 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 33.02 45.72 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "572fe4ee-c4c0-512e-b251-9c69f80875bd")) (instances (project "Poultry heater" (path "/969f532d-927f-4ae4-8a7c-ad1bcfa9db42" (reference "#PWR10") (unit 1)))))
+  (symbol (lib_id "power:PWR_FLAG") (at 68.58 38.1 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "ce73db30-d65f-5906-aabb-fc40680b5451") (property "Reference" "#FLG01" (at 68.58 38.1 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "PWR_FLAG" (at 68.58 34.29 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 68.58 38.1 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 68.58 38.1 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 68.58 38.1 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "16e63611-c061-5805-9faf-ff7bbfa616d9")) (instances (project "Poultry heater" (path "/969f532d-927f-4ae4-8a7c-ad1bcfa9db42" (reference "#FLG01") (unit 1)))))
+  (symbol (lib_id "power:PWR_FLAG") (at 68.58 45.72 180) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "efbbf317-6f5a-5844-a95f-7a077389aa49") (property "Reference" "#FLG02" (at 68.58 45.72 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "PWR_FLAG" (at 68.58 49.53 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 68.58 45.72 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 68.58 45.72 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 68.58 45.72 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "2c856967-7aab-5733-a3c8-8c86d25e14af")) (instances (project "Poultry heater" (path "/969f532d-927f-4ae4-8a7c-ad1bcfa9db42" (reference "#FLG02") (unit 1)))))
+  (symbol (lib_id "ProtoFlow:TERM") (at 45.72 45.72 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "18ad2dcc-5af7-5b4b-9c39-65cd10c9ed86") (property "Reference" "J1" (at 39.37 39.116 0) (effects (font (size 1.27 1.27)))) (property "Value" "WJ500V-5.08-2P" (at 46.736 49.784 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "ProtoFlow_Parts:CONN-TH_2P-P5.00_WJ500V-5.08-2P" (at 45.72 45.72 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "https://lcsc.com/product-detail/Terminal-Blocks_WJ500V-5-08-2P_C8465.html" (at 45.72 45.72 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 45.72 45.72 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "LCSC" "C8465" (at 45.72 45.72 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "MPN" "WJ500V-5.08-2P" (at 45.72 45.72 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Manufacturer" "KANGNEX(康奈克斯电气)" (at 45.72 45.72 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "3676630f-7979-5ba7-9049-9536978e4bc1")) (pin "2" (uuid "9684a3e7-b300-59af-9a62-ae56243aa922")) (instances (project "Poultry heater" (path "/969f532d-927f-4ae4-8a7c-ad1bcfa9db42" (reference "J1") (unit 1)))))
+  (symbol (lib_id "Device:C") (at 63.5 41.91 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "36b53ace-5016-5deb-82a6-d7ffcaa19c8e") (property "Reference" "C1" (at 67.818 41.021 0) (effects (font (size 1.27 1.27)))) (property "Value" "10uF" (at 68.961 42.799 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Capacitor_SMD:C_0805_2012Metric" (at 63.5 41.91 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 63.5 41.91 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "Unpolarized capacitor" (at 63.5 41.91 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "LCSC" "C95841" (at 63.5 41.91 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "0dce2c79-091e-5d6c-a938-18ca73dde6f3")) (pin "2" (uuid "8b97d780-b0ff-5b88-a3b8-7325516816ed")) (instances (project "Poultry heater" (path "/969f532d-927f-4ae4-8a7c-ad1bcfa9db42" (reference "C1") (unit 1)))))
+  (symbol (lib_id "power:+5V") (at 60.96 137.16 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "54036ab0-9f64-5e26-af01-bd9c32b99247") (property "Reference" "#PWR11" (at 60.96 137.16 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "+5V" (at 60.96 133.604 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 60.96 137.16 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 60.96 137.16 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 60.96 137.16 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "b36cfc40-9b7d-50f5-9c6f-11094ed9d706")) (instances (project "Poultry heater" (path "/969f532d-927f-4ae4-8a7c-ad1bcfa9db42" (reference "#PWR11") (unit 1)))))
+  (symbol (lib_id "power:GND") (at 73.66 144.78 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "e08ec3ea-a573-51e6-b3ad-dbdd672673c3") (property "Reference" "#PWR12" (at 73.66 144.78 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "GND" (at 73.66 148.59 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 73.66 144.78 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 73.66 144.78 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 73.66 144.78 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "708efbfa-ac26-5ff7-aa24-f16e0b850b0f")) (instances (project "Poultry heater" (path "/969f532d-927f-4ae4-8a7c-ad1bcfa9db42" (reference "#PWR12") (unit 1)))))
+  (symbol (lib_id "power:+5V") (at 40.64 144.78 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "1092d343-7196-5fc1-9bcc-cd13f44a1ee1") (property "Reference" "#PWR13" (at 40.64 144.78 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "+5V" (at 40.64 141.224 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 40.64 144.78 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 40.64 144.78 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 40.64 144.78 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "b38a8fc8-9d9f-5965-8f50-b63d816d8d91")) (instances (project "Poultry heater" (path "/969f532d-927f-4ae4-8a7c-ad1bcfa9db42" (reference "#PWR13") (unit 1)))))
+  (symbol (lib_id "power:GND") (at 60.96 162.56 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "86724ce2-b13c-5268-ac96-488cf12ceb27") (property "Reference" "#PWR14" (at 60.96 162.56 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "GND" (at 60.96 166.37 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 60.96 162.56 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 60.96 162.56 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 60.96 162.56 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "7277c8c2-907b-5e06-b5a5-73e7ee2779ed")) (instances (project "Poultry heater" (path "/969f532d-927f-4ae4-8a7c-ad1bcfa9db42" (reference "#PWR14") (unit 1)))))
+  (symbol (lib_id "ProtoFlow:DHT") (at 60.96 157.48 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "9d009ef6-a496-5113-9b58-df297d42bd87") (property "Reference" "U2" (at 54.737 150.876 0) (effects (font (size 1.27 1.27)))) (property "Value" "DHT11" (at 56.515 161.544 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "ProtoFlow_Parts:SENSOR-TH_DHT11" (at 60.96 157.48 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "https://lcsc.com/product-detail/Humidity-Moisture-Sensors_DHT11-Sensors_C117051.html" (at 60.96 157.48 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 60.96 157.48 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "LCSC" "C117051" (at 60.96 157.48 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "MPN" "DHT11" (at 60.96 157.48 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Manufacturer" "广州奥松" (at 60.96 157.48 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "2" (uuid "a29fc0ed-5526-50c5-96d0-b366b5a718b9")) (pin "3" (uuid "da5aa759-1fea-51b6-8fcc-dbb12a5c3746")) (pin "1" (uuid "4bf8bbc7-a213-5b3f-9154-ccfb073c0bfa")) (pin "4" (uuid "632b0d2c-ddda-54d3-a605-2b057f929041")) (instances (project "Poultry heater" (path "/969f532d-927f-4ae4-8a7c-ad1bcfa9db42" (reference "U2") (unit 1)))))
+  (symbol (lib_id "Device:C") (at 73.66 140.97 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "25275535-551b-5605-a984-dcc8c49406d3") (property "Reference" "C3" (at 77.978 140.081 0) (effects (font (size 1.27 1.27)))) (property "Value" "100nF" (at 79.629 141.859 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Capacitor_SMD:C_0603_1608Metric" (at 73.66 140.97 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 73.66 140.97 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "Unpolarized capacitor" (at 73.66 140.97 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "LCSC" "C14663" (at 73.66 140.97 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "1c9c95bf-86cf-57be-9360-881ab84f36ab")) (pin "2" (uuid "6df0ed14-f1e3-5a94-9c3d-3357599e60a2")) (instances (project "Poultry heater" (path "/969f532d-927f-4ae4-8a7c-ad1bcfa9db42" (reference "C3") (unit 1)))))
+  (symbol (lib_id "ProtoFlow:R") (at 40.64 148.59 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "d0915596-67c4-5fd6-a080-a6ea7477fa02") (property "Reference" "R2" (at 43.942 147.701 0) (effects (font (size 1.27 1.27)))) (property "Value" "4.7k" (at 44.704 149.479 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 40.64 148.59 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 40.64 148.59 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "Resistor" (at 40.64 148.59 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "LCSC" "C23162" (at 40.64 148.59 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "37c48d8f-a4e8-54fb-8c71-388b534db3d5")) (pin "2" (uuid "77f24dfe-0382-54e5-882f-3ac3caabfaab")) (instances (project "Poultry heater" (path "/969f532d-927f-4ae4-8a7c-ad1bcfa9db42" (reference "R2") (unit 1)))))
+  (symbol (lib_id "power:GND") (at 116.84 196.85 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "fe9f1eb4-7a61-5c9c-97ba-b1396595bfb2") (property "Reference" "#PWR15" (at 116.84 196.85 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "GND" (at 116.84 200.66 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 116.84 196.85 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 116.84 196.85 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 116.84 196.85 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "ccd9b5d4-a2d4-57ff-ae0a-93abea901868")) (instances (project "Poultry heater" (path "/969f532d-927f-4ae4-8a7c-ad1bcfa9db42" (reference "#PWR15") (unit 1)))))
+  (symbol (lib_id "power:+5V") (at 149.86 137.16 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "243fea14-1659-5c9a-a99b-61494b35dd38") (property "Reference" "#PWR16" (at 149.86 137.16 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "+5V" (at 149.86 133.604 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 149.86 137.16 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 149.86 137.16 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 149.86 137.16 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "cb2e422f-a66a-5b45-8476-5e959f296e01")) (instances (project "Poultry heater" (path "/969f532d-927f-4ae4-8a7c-ad1bcfa9db42" (reference "#PWR16") (unit 1)))))
+  (symbol (lib_id "power:GND") (at 149.86 177.8 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "19855105-d508-5855-9023-b74e4962af0a") (property "Reference" "#PWR17" (at 149.86 177.8 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "GND" (at 149.86 181.61 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 149.86 177.8 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 149.86 177.8 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 149.86 177.8 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "e25291de-0068-5548-8830-8f3a7018c67f")) (instances (project "Poultry heater" (path "/969f532d-927f-4ae4-8a7c-ad1bcfa9db42" (reference "#PWR17") (unit 1)))))
+  (symbol (lib_id "power:+5V") (at 175.26 152.4 0) (unit 1) (exclude_from_sim no) (in_bom no) (on_board no) (dnp no) (uuid "badeb4e8-524b-5ddb-921a-fe29fefc8b25") (property "Reference" "#PWR18" (at 175.26 152.4 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Value" "+5V" (at 175.26 148.844 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 175.26 152.4 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 175.26 152.4 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 175.26 152.4 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "461a4adf-40d2-5ef9-a425-da7e8d799085")) (instances (project "Poultry heater" (path "/969f532d-927f-4ae4-8a7c-ad1bcfa9db42" (reference "#PWR18") (unit 1)))))
+  (symbol (lib_id "ProtoFlow:RELAY") (at 152.4 144.78 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "ae186657-b710-5203-889f-b66d092d23a0") (property "Reference" "K1" (at 160.528 136.525 0) (effects (font (size 1.27 1.27)))) (property "Value" "G5LE-14-DC5" (at 166.243 138.176 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "ProtoFlow_Parts:RELAY-TH_G5LE-14-XX" (at 152.4 144.78 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "https://lcsc.com/product-detail/Relays_OMRON_G5LE-14-5VDC_G5LE-14-5VDC_C116963.html" (at 152.4 144.78 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 152.4 144.78 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "LCSC" "C116963" (at 152.4 144.78 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "MPN" "G5LE-14-DC5" (at 152.4 144.78 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Manufacturer" "OMRON(欧姆龙)" (at 152.4 144.78 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "a00d5dbb-38f5-5fb1-bc58-c2ba3c0d72df")) (pin "2" (uuid "23234f70-fef8-5cc5-813c-469d50617a6b")) (pin "3" (uuid "0e481c37-08e1-55b9-848f-47f511fca728")) (pin "4" (uuid "f4399fba-d81e-50c6-a71c-7f3940074a98")) (pin "5" (uuid "7df6adae-e980-57bc-bdae-b1b056c054ba")) (instances (project "Poultry heater" (path "/969f532d-927f-4ae4-8a7c-ad1bcfa9db42" (reference "K1") (unit 1)))))
+  (symbol (lib_id "ProtoFlow:MOS") (at 149.86 172.72 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "59499bf7-5d87-5186-8d69-dc2ab45f6379") (property "Reference" "Q1" (at 152.908 167.005 0) (effects (font (size 1.27 1.27)))) (property "Value" "2N7002K" (at 155.956 168.656 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "ProtoFlow_Parts:SOT-23-3_L2.9-W1.3-P0.95-LS2.4-BR" (at 149.86 172.72 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "https://www.lcsc.com/datasheet/C22379475.pdf" (at 149.86 172.72 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 149.86 172.72 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "LCSC" "C22379475" (at 149.86 172.72 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "MPN" "2N7002K" (at 149.86 172.72 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Manufacturer" "R+O(宏嘉诚)" (at 149.86 172.72 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "43471ad7-623a-577c-b68d-1b7bae32498e")) (pin "3" (uuid "d000bcd2-b63e-5cf3-8cb1-a6f1b15755af")) (pin "2" (uuid "c7a967b3-1459-5d9a-98a6-1239aa39beb4")) (instances (project "Poultry heater" (path "/969f532d-927f-4ae4-8a7c-ad1bcfa9db42" (reference "Q1") (unit 1)))))
+  (symbol (lib_id "ProtoFlow:DIODE") (at 175.26 160.02 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "5b5da319-fb4b-5af8-a865-1792c9d45eb9") (property "Reference" "D1" (at 178.308 164.084 0) (effects (font (size 1.27 1.27)))) (property "Value" "1N4148W" (at 181.483 165.735 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "ProtoFlow_Parts:SOD-123F_L2.7-W1.6-LS3.8-RD" (at 175.26 160.02 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "https://lcsc.com/product-detail/Switching-Diode_1N4148W_C81598.html" (at 175.26 160.02 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 175.26 160.02 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "LCSC" "C81598" (at 175.26 160.02 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "MPN" "1N4148W" (at 175.26 160.02 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Manufacturer" "ST(先科)" (at 175.26 160.02 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "6ce8bc28-738d-5caa-a0ed-10eac737c250")) (pin "2" (uuid "7e120bb0-203d-59bf-8f61-ebc1e2f3f5ae")) (instances (project "Poultry heater" (path "/969f532d-927f-4ae4-8a7c-ad1bcfa9db42" (reference "D1") (unit 1)))))
+  (symbol (lib_id "ProtoFlow:R") (at 116.84 177.8 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "dbc35ca4-e855-5876-99c4-a699425dbdda") (property "Reference" "R3" (at 120.142 176.911 0) (effects (font (size 1.27 1.27)))) (property "Value" "1k" (at 120.015 178.689 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 116.84 177.8 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 116.84 177.8 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "Resistor" (at 116.84 177.8 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "LCSC" "C21190" (at 116.84 177.8 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "b6e8d6b6-7062-5b50-9dc3-6ce5f39c7681")) (pin "2" (uuid "f9350e4e-4e54-51e0-be11-716337b19257")) (instances (project "Poultry heater" (path "/969f532d-927f-4ae4-8a7c-ad1bcfa9db42" (reference "R3") (unit 1)))))
+  (symbol (lib_id "ProtoFlow:R") (at 116.84 193.04 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "730e5c48-35b6-5491-8fab-31660f7a1229") (property "Reference" "R4" (at 120.142 192.151 0) (effects (font (size 1.27 1.27)))) (property "Value" "10k" (at 120.65 193.929 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Resistor_SMD:R_0603_1608Metric" (at 116.84 193.04 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 116.84 193.04 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "Resistor" (at 116.84 193.04 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "LCSC" "C25804" (at 116.84 193.04 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "7b220a0a-298a-55d1-9f28-fcf7c9d9fbb6")) (pin "2" (uuid "72fb00d5-8e20-5bc7-904f-fc3e690de3d1")) (instances (project "Poultry heater" (path "/969f532d-927f-4ae4-8a7c-ad1bcfa9db42" (reference "R4") (unit 1)))))
+  (symbol (lib_id "ProtoFlow:TERM") (at 200.66 144.78 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "478e443a-bd57-5f12-9d43-1173179972f1") (property "Reference" "J3" (at 194.31 138.176 0) (effects (font (size 1.27 1.27)))) (property "Value" "WJ500V-5.08-2P" (at 201.676 148.844 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "ProtoFlow_Parts:CONN-TH_2P-P5.00_WJ500V-5.08-2P" (at 200.66 144.78 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "https://lcsc.com/product-detail/Terminal-Blocks_WJ500V-5-08-2P_C8465.html" (at 200.66 144.78 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "" (at 200.66 144.78 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "LCSC" "C8465" (at 200.66 144.78 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "MPN" "WJ500V-5.08-2P" (at 200.66 144.78 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Manufacturer" "KANGNEX(康奈克斯电气)" (at 200.66 144.78 0) (effects (font (size 1.27 1.27)) (hide yes))) (pin "1" (uuid "2672f166-3443-5548-9e2e-a65014d6dc30")) (pin "2" (uuid "d56ef8a1-3b93-5136-9ebe-62d5694567e3")) (instances (project "Poultry heater" (path "/969f532d-927f-4ae4-8a7c-ad1bcfa9db42" (reference "J3") (unit 1)))))
+  (sheet_instances (path "/" (page "1")))
+  (embedded_fonts no)
+)

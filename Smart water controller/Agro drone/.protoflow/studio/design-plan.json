@@ -1,0 +1,236 @@
+{
+  "version": 1,
+  "revision": 7,
+  "updated_at": "2026-12-16T23:43:50.374678Z",
+  "title": "Agricultural environmental monitor",
+  "summary": "ESP32-based environmental monitor with temperature and humidity sensing.",
+  "phase": "layout",
+  "now": "Placed the components; resolving an ESP32 footprint drill and grounding defect before routing.",
+  "blocks": [
+    {
+      "id": "power",
+      "name": "Power input and 3.3 V supply",
+      "kind": "power",
+      "status": "decided",
+      "parts": [
+        {
+          "key": "ap2112k_3.3trg1",
+          "role": "3.3 V LDO",
+          "mpn": "AP2112K-3.3TRG1",
+          "lcsc": "C51118",
+          "package": "SOT-25",
+          "status": "chosen",
+          "reason": "600 mA regulator for USB supply."
+        },
+        {
+          "key": "type_c_31_m_12",
+          "role": "USB-C",
+          "mpn": "TYPE-C-31-M-12",
+          "lcsc": "C165948",
+          "status": "chosen",
+          "reason": "USB-C power and USB 2.0 data."
+        }
+      ]
+    },
+    {
+      "id": "esp32",
+      "name": "ESP32 wireless controller",
+      "kind": "mcu",
+      "status": "decided",
+      "parts": [
+        {
+          "key": "esp32_s3_wroom_1_n8",
+          "role": "Wi-Fi/BLE controller",
+          "mpn": "ESP32-S3-WROOM-1-N8",
+          "lcsc": "C2913198",
+          "package": "18 x 25.5 mm module",
+          "status": "chosen",
+          "reason": "Integrated antenna, 8 MB flash and native USB."
+        }
+      ]
+    },
+    {
+      "id": "sensor",
+      "name": "Temperature and humidity sensor",
+      "kind": "sensor",
+      "status": "decided",
+      "parts": [
+        {
+          "key": "sht40_ad1f_r2",
+          "role": "temperature/humidity sensor",
+          "mpn": "SHT40-AD1F-R2",
+          "lcsc": "C7461846",
+          "package": "DFN-4",
+          "status": "rejected",
+          "reason": "Exact variant datasheet unavailable; do not claim its membrane characteristics."
+        },
+        {
+          "key": "sht40_ad1b_r2",
+          "role": "temperature/humidity sensor",
+          "mpn": "SHT40-AD1B-R2",
+          "lcsc": "C2909890",
+          "package": "DFN-4",
+          "status": "chosen",
+          "reason": "Documented I²C sensor; use four-pad no-center-pad land pattern per datasheet."
+        }
+      ]
+    },
+    {
+      "id": "program",
+      "name": "Programming and controls",
+      "kind": "interface",
+      "status": "decided",
+      "summary": "Native USB with manual boot and reset buttons."
+    }
+  ],
+  "links": [
+    {
+      "from": "power",
+      "to": "esp32",
+      "label": "3.3 V"
+    },
+    {
+      "from": "power",
+      "to": "sensor",
+      "label": "3.3 V"
+    },
+    {
+      "from": "esp32",
+      "to": "sensor",
+      "label": "I²C"
+    },
+    {
+      "from": "program",
+      "to": "esp32",
+      "label": "Programming"
+    }
+  ],
+  "decisions": [
+    {
+      "title": "Power input",
+      "choice": "5 V USB-C, no battery charging",
+      "reason": "Selected default for a wired monitor."
+    }
+  ],
+  "facts": [
+    {
+      "topic": "SHT40 land pattern",
+      "text": "Sensirion SHT4x datasheet p.13 says no copper under sensor except pin pads; use NoCentralPad footprint, mark imported EP pin no-connect."
+    },
+    {
+      "topic": "Sensor exposure",
+      "text": "SHT40-AD1B has no membrane per Sensirion SHT4x datasheet p.15; protect from dust and direct wetting with ventilated enclosure."
+    },
+    {
+      "topic": "Existing PCB",
+      "text": "All 21 parts were outside the 95 x 70 mm outline; no traces. Initial placement saved, schematic ERC clean."
+    },
+    {
+      "topic": "ESP32 footprint issue",
+      "text": "Imported footprint models 12 thermal holes as unplated/unnumbered; clearance and drill errors. KiCad alternate has 0.2 mm drills, below current 0.3 mm minimum and cannot be synced without errors."
+    }
+  ],
+  "next_steps": [
+    "Resolve ESP32 module footprint and sync board",
+    "Complete placement, antenna and sensor clearances",
+    "Route and verify board"
+  ],
+  "activity": [
+    {
+      "at": "2026-12-16T23:19:47.304783Z",
+      "text": "Phase: Reading the brief"
+    },
+    {
+      "at": "2026-12-16T23:19:47.304783Z",
+      "text": "Laid out 4 blocks: Power input and 3.3 V supply, ESP32 wireless controller, Temperature and humidity sensor, Programming and controls"
+    },
+    {
+      "at": "2026-12-16T23:20:16.169722Z",
+      "text": "Selecting USB-powered ESP32-S3 hardware and an agricultural humidity sensor."
+    },
+    {
+      "at": "2026-12-16T23:20:16.169722Z",
+      "text": "Phase: Choosing parts"
+    },
+    {
+      "at": "2026-12-16T23:20:16.169722Z",
+      "text": "Started on Power input and 3.3 V supply"
+    },
+    {
+      "at": "2026-12-16T23:20:16.169722Z",
+      "text": "Started on ESP32 wireless controller"
+    },
+    {
+      "at": "2026-12-16T23:20:16.169722Z",
+      "text": "Started on Temperature and humidity sensor"
+    },
+    {
+      "at": "2026-12-16T23:20:16.169722Z",
+      "text": "Decided Power input: 5 V USB-C, no battery charging"
+    },
+    {
+      "at": "2026-12-16T23:21:35.138462Z",
+      "text": "Checking the sensor, USB protection, and ESP32 connections."
+    },
+    {
+      "at": "2026-12-16T23:21:35.138462Z",
+      "text": "Settled ESP32 wireless controller"
+    },
+    {
+      "at": "2026-12-16T23:21:35.138462Z",
+      "text": "Chose 3 parts: AP2112K-3.3TRG1, TYPE-C-31-M-12, ESP32-S3-WROOM-1-N8"
+    },
+    {
+      "at": "2026-12-16T23:22:12.119494Z",
+      "text": "Drawing the USB, power, ESP32 and sensor circuits."
+    },
+    {
+      "at": "2026-12-16T23:22:12.119494Z",
+      "text": "Phase: Drawing the schematic"
+    },
+    {
+      "at": "2026-12-16T23:22:12.119494Z",
+      "text": "Settled Power input and 3.3 V supply"
+    },
+    {
+      "at": "2026-12-16T23:22:12.119494Z",
+      "text": "Settled Temperature and humidity sensor"
+    },
+    {
+      "at": "2026-12-16T23:22:12.119494Z",
+      "text": "Settled Programming and controls"
+    },
+    {
+      "at": "2026-12-16T23:22:12.119494Z",
+      "text": "Chose SHT40-AD1B-R2"
+    },
+    {
+      "at": "2026-12-16T23:22:12.119494Z",
+      "text": "Ruled out SHT40-AD1F-R2"
+    },
+    {
+      "at": "2026-12-16T23:22:12.119494Z",
+      "text": "Worked out SHT40 land pattern, Sensor exposure"
+    },
+    {
+      "at": "2026-12-16T23:28:44.601393Z",
+      "text": "Checking the saved schematic and planning the PCB placement."
+    },
+    {
+      "at": "2026-12-16T23:28:44.601393Z",
+      "text": "Phase: Placing parts"
+    },
+    {
+      "at": "2026-12-16T23:42:50.021627Z",
+      "text": "Inspecting the saved schematic and PCB before completing placement and routing."
+    },
+    {
+      "at": "2026-12-16T23:43:50.374678Z",
+      "text": "Placed the components; resolving an ESP32 footprint drill and grounding defect before routing."
+    },
+    {
+      "at": "2026-12-16T23:43:50.374678Z",
+      "text": "Worked out Existing PCB, ESP32 footprint issue"
+    }
+  ]
+}

@@ -1,0 +1,202 @@
+{
+  "version": 1,
+  "revision": 5,
+  "updated_at": "2026-12-16T22:44:42.863750Z",
+  "title": "ATtiny85 poultry incubator controller",
+  "summary": "Temperature sensing with a DHT11 and an ATtiny85-controlled heater relay.",
+  "phase": "verify",
+  "now": "The low-voltage board is routed; checking warnings and controller behavior requirements.",
+  "focus": "heater",
+  "blocks": [
+    {
+      "id": "power",
+      "name": "Controller power",
+      "kind": "power",
+      "status": "decided",
+      "summary": "External regulated 5 V, separate 12 V heater power."
+    },
+    {
+      "id": "mcu",
+      "name": "ATtiny85 controller",
+      "kind": "mcu",
+      "status": "decided",
+      "parts": [
+        {
+          "key": "attiny85_20su",
+          "role": "MCU",
+          "mpn": "ATTINY85-20SU",
+          "lcsc": "C31540447",
+          "package": "SOIC-8",
+          "status": "chosen",
+          "reason": "Requested MCU, 5 V compatible."
+        }
+      ]
+    },
+    {
+      "id": "sensor",
+      "name": "DHT11 sensor",
+      "kind": "sensor",
+      "status": "decided",
+      "parts": [
+        {
+          "key": "dht11",
+          "role": "Temperature and humidity sensor",
+          "mpn": "DHT11",
+          "lcsc": "C117051",
+          "package": "SIP-4",
+          "status": "chosen",
+          "reason": "User specified; note ±2 °C typical accuracy."
+        }
+      ]
+    },
+    {
+      "id": "heater",
+      "name": "Heater relay and protection",
+      "kind": "interface",
+      "status": "decided",
+      "parts": [
+        {
+          "key": "srd_05vdc_sl_c",
+          "role": "5 V SPDT relay",
+          "mpn": "SRD-05VDC-SL-C",
+          "lcsc": "C35449",
+          "status": "candidate"
+        },
+        {
+          "key": "g5le_14_dc5",
+          "role": "Relay",
+          "mpn": "G5LE-14-DC5",
+          "lcsc": "C116963",
+          "package": "THT",
+          "status": "chosen",
+          "reason": "Catalog rates 8 A at 30 V DC; pinout requires manufacturer datasheet verification and current stock is low."
+        }
+      ]
+    }
+  ],
+  "links": [
+    {
+      "from": "power",
+      "to": "mcu",
+      "label": "Supply"
+    },
+    {
+      "from": "sensor",
+      "to": "mcu",
+      "label": "Temperature/humidity data"
+    },
+    {
+      "from": "mcu",
+      "to": "heater",
+      "label": "Heater control"
+    }
+  ],
+  "decisions": [
+    {
+      "title": "Heater load",
+      "choice": "12 V DC, up to 2 A; separate regulated 5 V controller supply",
+      "reason": "Selected for a low-voltage controller; not for direct mains switching."
+    }
+  ],
+  "facts": [
+    {
+      "topic": "Sensor accuracy and sample interval",
+      "text": "DHT11 datasheet pp. 2–3: temperature ±2 °C typical; minimum sampling period 2 s. Insufficient alone for precision incubation; independent overtemperature cutout required."
+    },
+    {
+      "topic": "ATtiny85 pin assignments",
+      "text": "Datasheet p. 2: PB0/1/2 are ISP MOSI/MISO/SCK, PB5 RESET. Keep ISP separate from heater and sensor pins."
+    },
+    {
+      "topic": "Unverified relay",
+      "text": "G5LE-14-DC5 manufacturer datasheet could not be retrieved; CAD symbol indicates pins 2/5 coil, 1 common, 3 NO, 4 NC, but do not energize until confirmed. Live stock was 2."
+    },
+    {
+      "topic": "Sensor caveat",
+      "text": "Sensor is mounted on board at edge, must sample chamber air away from heat; independent overtemperature cutoff in series with heater is mandatory."
+    }
+  ],
+  "next_steps": [
+    "Inspect routing and resolve silkscreen issues",
+    "Develop controller firmware and fail-off behavior",
+    "Document relay verification and independent cutoff requirements"
+  ],
+  "activity": [
+    {
+      "at": "2026-12-16T22:37:19.217037Z",
+      "text": "Establishing safe heater and power requirements."
+    },
+    {
+      "at": "2026-12-16T22:37:19.217037Z",
+      "text": "Phase: Reading the brief"
+    },
+    {
+      "at": "2026-12-16T22:37:19.217037Z",
+      "text": "Laid out 4 blocks: Controller power, ATtiny85 controller, DHT11 sensor, Heater relay and protection"
+    },
+    {
+      "at": "2026-12-16T22:37:48.907683Z",
+      "text": "Selecting a 5 V controller supply, 12 V DC relay output, and DHT11 interface."
+    },
+    {
+      "at": "2026-12-16T22:37:48.907683Z",
+      "text": "Phase: Choosing parts"
+    },
+    {
+      "at": "2026-12-16T22:37:48.907683Z",
+      "text": "Decided Heater load: 12 V DC, up to 2 A; separate regulated 5 V controller supply"
+    },
+    {
+      "at": "2026-12-16T22:39:25.004429Z",
+      "text": "Settled ATtiny85 controller"
+    },
+    {
+      "at": "2026-12-16T22:39:25.004429Z",
+      "text": "Settled DHT11 sensor"
+    },
+    {
+      "at": "2026-12-16T22:39:25.004429Z",
+      "text": "Started on Heater relay and protection"
+    },
+    {
+      "at": "2026-12-16T22:39:25.004429Z",
+      "text": "Chose 2 parts: ATTINY85-20SU, DHT11"
+    },
+    {
+      "at": "2026-12-16T22:39:25.004429Z",
+      "text": "Worked out Sensor accuracy and sample interval, ATtiny85 pin assignments"
+    },
+    {
+      "at": "2026-12-16T22:43:27.076099Z",
+      "text": "Schematic saved; placing the controller and low-voltage relay board."
+    },
+    {
+      "at": "2026-12-16T22:43:27.076099Z",
+      "text": "Phase: Placing parts"
+    },
+    {
+      "at": "2026-12-16T22:43:27.076099Z",
+      "text": "Settled Controller power"
+    },
+    {
+      "at": "2026-12-16T22:43:27.076099Z",
+      "text": "Settled Heater relay and protection"
+    },
+    {
+      "at": "2026-12-16T22:43:27.076099Z",
+      "text": "Chose G5LE-14-DC5"
+    },
+    {
+      "at": "2026-12-16T22:43:27.076099Z",
+      "text": "Worked out Unverified relay, Sensor caveat"
+    },
+    {
+      "at": "2026-12-16T22:44:42.863750Z",
+      "text": "The low-voltage board is routed; checking warnings and controller behavior requirements."
+    },
+    {
+      "at": "2026-12-16T22:44:42.863750Z",
+      "text": "Phase: Checking the design"
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+ "fingerprint": "31a32d2913b94b48",
+ "findings": [
+  {
+   "id": "pullup:n:PGM_CLK",
+   "category": "missing_pull_up",
+   "line": "PGM_CLK: open-drain bus, 1 device, no resistor to a rail → no pull-up",
+   "rank": 3,
+   "confidence": "estimated",
+   "refs": [
+    "U1"
+   ],
+   "nets": [
+    "n:PGM_CLK"
+   ]
+  },
+  {
+   "id": "pullup:n:PGM_IN",
+   "category": "missing_pull_up",
+   "line": "PGM_IN: open-drain bus, 1 device, no resistor to a rail → no pull-up",
+   "rank": 3,
+   "confidence": "estimated",
+   "refs": [
+    "U1"
+   ],
+   "nets": [
+    "n:PGM_IN"
+   ]
+  },
+  {
+   "id": "tline:n:DHT_DATA",
+   "category": "unterminated_long_net",
+   "line": "DHT_DATA: 54 mm routed, critical ~29 mm (edge ~1 ns assumed CMOS) → no termination part",
+   "rank": 2,
+   "confidence": "assumed",
+   "nets": [
+    "n:DHT_DATA"
+   ]
+  }
+ ],
+ "unknowns": {}
+}

@@ -1,0 +1,781 @@
+{
+  "version": 1,
+  "document": "Poultry heater.kicad_sch",
+  "schematic": "Poultry heater.kicad_sch",
+  "sha256": "b60ee4e971b6f2c6acddca4e460d38d456570b1d5fdf8307d2016e956141c2ff",
+  "root_uuid": "969f532d-927f-4ae4-8a7c-ad1bcfa9db42",
+  "updated_at": "2026-12-16T22:43:17.253685Z",
+  "spec": {
+    "symbols": {
+      "MCU": {
+        "lcsc": "C31540447",
+        "top": [
+          "8"
+        ],
+        "bottom": [
+          "4"
+        ],
+        "left": [
+          "1",
+          "7",
+          "6",
+          "5"
+        ],
+        "right": [
+          "2",
+          "",
+          "3"
+        ]
+      },
+      "DHT": {
+        "lcsc": "C117051",
+        "top": [
+          "1"
+        ],
+        "bottom": [
+          "4"
+        ],
+        "left": [
+          "2",
+          "3"
+        ]
+      },
+      "TERM": {
+        "lcsc": "C8465",
+        "left": [
+          "1",
+          "2"
+        ]
+      },
+      "ISP": {
+        "lcsc": "C492420",
+        "left": [
+          "1",
+          "3",
+          "5"
+        ],
+        "right": [
+          "2",
+          "4",
+          "6"
+        ]
+      },
+      "MOS": {
+        "lcsc": "C22379475",
+        "left": [
+          "1"
+        ],
+        "top": [
+          "3"
+        ],
+        "bottom": [
+          "2"
+        ]
+      },
+      "DIODE": {
+        "lcsc": "C81598",
+        "top": [
+          "1"
+        ],
+        "bottom": [
+          "2"
+        ]
+      },
+      "RELAY": {
+        "lcsc": "C116963",
+        "redraw": false
+      }
+    },
+    "sections": [
+      {
+        "id": "control",
+        "parts": [
+          {
+            "ref": "U1",
+            "at": [
+              18,
+              20
+            ],
+            "symbol": "MCU"
+          },
+          {
+            "ref": "J2",
+            "symbol": "ISP",
+            "at": [
+              55,
+              20
+            ]
+          },
+          {
+            "ref": "C2",
+            "symbol": "C",
+            "value": "100nF",
+            "lcsc": "C14663",
+            "footprint": "Capacitor_SMD:C_0603_1608Metric"
+          },
+          {
+            "ref": "R1",
+            "symbol": "R",
+            "value": "10k",
+            "lcsc": "C25804",
+            "footprint": "Resistor_SMD:R_0603_1608Metric"
+          }
+        ],
+        "connect": [
+          {
+            "attach": {
+              "U1.4": "GND",
+              "U1.1": "RESET",
+              "U1.7": "PGM_CLK",
+              "U1.6": "PGM_OUT",
+              "U1.5": "PGM_IN",
+              "U1.2": "DHT_DATA",
+              "U1.3": "HEAT_EN",
+              "J2.1": "PGM_OUT",
+              "J2.2": "+5V",
+              "J2.3": "PGM_CLK",
+              "J2.4": "PGM_IN",
+              "J2.5": "RESET",
+              "J2.6": "GND"
+            }
+          },
+          {
+            "decouple": {
+              "pin": "U1.8",
+              "rail": "+5V",
+              "caps": [
+                "C2"
+              ],
+              "side": "left"
+            }
+          },
+          {
+            "chain": [
+              "+5V",
+              "R1",
+              "@RESET"
+            ],
+            "at": [
+              4,
+              3
+            ],
+            "dir": "down"
+          }
+        ],
+        "title": "ATtiny85 AND ISP"
+      },
+      {
+        "id": "input",
+        "title": "5 V INPUT",
+        "parts": [
+          {
+            "ref": "J1",
+            "symbol": "TERM",
+            "at": [
+              5,
+              5
+            ]
+          },
+          {
+            "ref": "C1",
+            "symbol": "C",
+            "value": "10uF",
+            "lcsc": "C95841",
+            "footprint": "Capacitor_SMD:C_0805_2012Metric"
+          }
+        ],
+        "connect": [
+          {
+            "attach": {
+              "J1.1": "+5V",
+              "J1.2": "GND"
+            }
+          },
+          {
+            "chain": [
+              "+5V",
+              "C1",
+              "GND"
+            ],
+            "at": [
+              12,
+              2
+            ],
+            "dir": "down"
+          },
+          {
+            "pwr_flag": {
+              "net": "+5V"
+            }
+          },
+          {
+            "pwr_flag": {
+              "net": "GND"
+            }
+          }
+        ]
+      },
+      {
+        "id": "sensor",
+        "title": "DHT11 SENSOR",
+        "parts": [
+          {
+            "ref": "U2",
+            "symbol": "DHT",
+            "at": [
+              12,
+              8
+            ]
+          },
+          {
+            "ref": "C3",
+            "symbol": "C",
+            "value": "100nF",
+            "lcsc": "C14663",
+            "footprint": "Capacitor_SMD:C_0603_1608Metric"
+          },
+          {
+            "ref": "R2",
+            "symbol": "R",
+            "value": "4.7k",
+            "lcsc": "C23162",
+            "footprint": "Resistor_SMD:R_0603_1608Metric"
+          }
+        ],
+        "connect": [
+          {
+            "attach": {
+              "U2.2": "DHT_DATA",
+              "U2.4": "GND"
+            }
+          },
+          {
+            "nc": [
+              "U2.3"
+            ]
+          },
+          {
+            "decouple": {
+              "pin": "U2.1",
+              "rail": "+5V",
+              "caps": [
+                "C3"
+              ]
+            }
+          },
+          {
+            "chain": [
+              "+5V",
+              "R2",
+              "@DHT_DATA"
+            ],
+            "at": [
+              4,
+              3
+            ],
+            "dir": "down"
+          }
+        ]
+      },
+      {
+        "id": "relay",
+        "title": "HEATER RELAY (12 V DC ONLY)",
+        "parts": [
+          {
+            "ref": "K1",
+            "symbol": "RELAY",
+            "at": [
+              17,
+              8
+            ]
+          },
+          {
+            "ref": "Q1",
+            "symbol": "MOS",
+            "at": [
+              16,
+              19
+            ]
+          },
+          {
+            "ref": "D1",
+            "symbol": "DIODE",
+            "at": [
+              26,
+              14
+            ]
+          },
+          {
+            "ref": "R3",
+            "symbol": "R",
+            "value": "1k",
+            "lcsc": "C21190",
+            "footprint": "Resistor_SMD:R_0603_1608Metric"
+          },
+          {
+            "ref": "R4",
+            "symbol": "R",
+            "value": "10k",
+            "lcsc": "C25804",
+            "footprint": "Resistor_SMD:R_0603_1608Metric"
+          },
+          {
+            "ref": "J3",
+            "symbol": "TERM",
+            "at": [
+              36,
+              8
+            ]
+          }
+        ],
+        "connect": [
+          {
+            "attach": {
+              "K1.5": "+5V",
+              "K1.1": "HEATER_COM",
+              "K1.3": "HEATER_NO",
+              "Q1.2": "GND",
+              "Q1.1": "GATE",
+              "D1.1": "+5V",
+              "D1.2": "COIL_LOW",
+              "J3.1": "HEATER_COM",
+              "J3.2": "HEATER_NO"
+            }
+          },
+          {
+            "wire": [
+              "K1.2",
+              "Q1.3"
+            ],
+            "net": "COIL_LOW"
+          },
+          {
+            "nc": [
+              "K1.4"
+            ]
+          },
+          {
+            "chain": [
+              "HEAT_EN",
+              "R3",
+              "@GATE",
+              "R4",
+              "GND"
+            ],
+            "at": [
+              3,
+              18
+            ],
+            "dir": "down"
+          }
+        ],
+        "notes": [
+          "External 12 V heater supply and series high-limit thermostat + fuse required.",
+          "Relay pinout and DC rating must be independently verified before energizing."
+        ]
+      }
+    ],
+    "title": "Poultry incubator controller — 12 V DC heater",
+    "comments": [
+      "DRAFT: independent high-limit thermostat and fuse required externally.",
+      "DHT11 accuracy is insufficient for precision temperature control."
+    ],
+    "layout": [
+      [
+        "input",
+        "control"
+      ],
+      [
+        "sensor",
+        "relay"
+      ]
+    ]
+  },
+  "built_spec": {
+    "symbols": {
+      "MCU": {
+        "lcsc": "C31540447",
+        "top": [
+          "8"
+        ],
+        "bottom": [
+          "4"
+        ],
+        "left": [
+          "1",
+          "7",
+          "6",
+          "5"
+        ],
+        "right": [
+          "2",
+          "",
+          "3"
+        ]
+      },
+      "DHT": {
+        "lcsc": "C117051",
+        "top": [
+          "1"
+        ],
+        "bottom": [
+          "4"
+        ],
+        "left": [
+          "2",
+          "3"
+        ]
+      },
+      "TERM": {
+        "lcsc": "C8465",
+        "left": [
+          "1",
+          "2"
+        ]
+      },
+      "ISP": {
+        "lcsc": "C492420",
+        "left": [
+          "1",
+          "3",
+          "5"
+        ],
+        "right": [
+          "2",
+          "4",
+          "6"
+        ]
+      },
+      "MOS": {
+        "lcsc": "C22379475",
+        "left": [
+          "1"
+        ],
+        "top": [
+          "3"
+        ],
+        "bottom": [
+          "2"
+        ]
+      },
+      "DIODE": {
+        "lcsc": "C81598",
+        "top": [
+          "1"
+        ],
+        "bottom": [
+          "2"
+        ]
+      },
+      "RELAY": {
+        "lcsc": "C116963",
+        "redraw": false
+      }
+    },
+    "sections": [
+      {
+        "id": "control",
+        "parts": [
+          {
+            "ref": "U1",
+            "at": [
+              18,
+              20
+            ],
+            "symbol": "MCU"
+          },
+          {
+            "ref": "J2",
+            "symbol": "ISP",
+            "at": [
+              55,
+              20
+            ]
+          },
+          {
+            "ref": "C2",
+            "symbol": "C",
+            "value": "100nF",
+            "lcsc": "C14663",
+            "footprint": "Capacitor_SMD:C_0603_1608Metric"
+          },
+          {
+            "ref": "R1",
+            "symbol": "R",
+            "value": "10k",
+            "lcsc": "C25804",
+            "footprint": "Resistor_SMD:R_0603_1608Metric"
+          }
+        ],
+        "connect": [
+          {
+            "attach": {
+              "U1.4": "GND",
+              "U1.1": "RESET",
+              "U1.7": "PGM_CLK",
+              "U1.6": "PGM_OUT",
+              "U1.5": "PGM_IN",
+              "U1.2": "DHT_DATA",
+              "U1.3": "HEAT_EN",
+              "J2.1": "PGM_OUT",
+              "J2.2": "+5V",
+              "J2.3": "PGM_CLK",
+              "J2.4": "PGM_IN",
+              "J2.5": "RESET",
+              "J2.6": "GND"
+            }
+          },
+          {
+            "decouple": {
+              "pin": "U1.8",
+              "rail": "+5V",
+              "caps": [
+                "C2"
+              ],
+              "side": "left"
+            }
+          },
+          {
+            "chain": [
+              "+5V",
+              "R1",
+              "@RESET"
+            ],
+            "at": [
+              4,
+              3
+            ],
+            "dir": "down"
+          }
+        ],
+        "title": "ATtiny85 AND ISP"
+      },
+      {
+        "id": "input",
+        "title": "5 V INPUT",
+        "parts": [
+          {
+            "ref": "J1",
+            "symbol": "TERM",
+            "at": [
+              5,
+              5
+            ]
+          },
+          {
+            "ref": "C1",
+            "symbol": "C",
+            "value": "10uF",
+            "lcsc": "C95841",
+            "footprint": "Capacitor_SMD:C_0805_2012Metric"
+          }
+        ],
+        "connect": [
+          {
+            "attach": {
+              "J1.1": "+5V",
+              "J1.2": "GND"
+            }
+          },
+          {
+            "chain": [
+              "+5V",
+              "C1",
+              "GND"
+            ],
+            "at": [
+              12,
+              2
+            ],
+            "dir": "down"
+          },
+          {
+            "pwr_flag": {
+              "net": "+5V"
+            }
+          },
+          {
+            "pwr_flag": {
+              "net": "GND"
+            }
+          }
+        ]
+      },
+      {
+        "id": "sensor",
+        "title": "DHT11 SENSOR",
+        "parts": [
+          {
+            "ref": "U2",
+            "symbol": "DHT",
+            "at": [
+              12,
+              8
+            ]
+          },
+          {
+            "ref": "C3",
+            "symbol": "C",
+            "value": "100nF",
+            "lcsc": "C14663",
+            "footprint": "Capacitor_SMD:C_0603_1608Metric"
+          },
+          {
+            "ref": "R2",
+            "symbol": "R",
+            "value": "4.7k",
+            "lcsc": "C23162",
+            "footprint": "Resistor_SMD:R_0603_1608Metric"
+          }
+        ],
+        "connect": [
+          {
+            "attach": {
+              "U2.2": "DHT_DATA",
+              "U2.4": "GND"
+            }
+          },
+          {
+            "nc": [
+              "U2.3"
+            ]
+          },
+          {
+            "decouple": {
+              "pin": "U2.1",
+              "rail": "+5V",
+              "caps": [
+                "C3"
+              ]
+            }
+          },
+          {
+            "chain": [
+              "+5V",
+              "R2",
+              "@DHT_DATA"
+            ],
+            "at": [
+              4,
+              3
+            ],
+            "dir": "down"
+          }
+        ]
+      },
+      {
+        "id": "relay",
+        "title": "HEATER RELAY (12 V DC ONLY)",
+        "parts": [
+          {
+            "ref": "K1",
+            "symbol": "RELAY",
+            "at": [
+              17,
+              8
+            ]
+          },
+          {
+            "ref": "Q1",
+            "symbol": "MOS",
+            "at": [
+              16,
+              19
+            ]
+          },
+          {
+            "ref": "D1",
+            "symbol": "DIODE",
+            "at": [
+              26,
+              14
+            ]
+          },
+          {
+            "ref": "R3",
+            "symbol": "R",
+            "value": "1k",
+            "lcsc": "C21190",
+            "footprint": "Resistor_SMD:R_0603_1608Metric"
+          },
+          {
+            "ref": "R4",
+            "symbol": "R",
+            "value": "10k",
+            "lcsc": "C25804",
+            "footprint": "Resistor_SMD:R_0603_1608Metric"
+          },
+          {
+            "ref": "J3",
+            "symbol": "TERM",
+            "at": [
+              36,
+              8
+            ]
+          }
+        ],
+        "connect": [
+          {
+            "attach": {
+              "K1.5": "+5V",
+              "K1.1": "HEATER_COM",
+              "K1.3": "HEATER_NO",
+              "Q1.2": "GND",
+              "Q1.1": "GATE",
+              "D1.1": "+5V",
+              "D1.2": "COIL_LOW",
+              "J3.1": "HEATER_COM",
+              "J3.2": "HEATER_NO"
+            }
+          },
+          {
+            "wire": [
+              "K1.2",
+              "Q1.3"
+            ],
+            "net": "COIL_LOW"
+          },
+          {
+            "nc": [
+              "K1.4"
+            ]
+          },
+          {
+            "chain": [
+              "HEAT_EN",
+              "R3",
+              "@GATE",
+              "R4",
+              "GND"
+            ],
+            "at": [
+              3,
+              18
+            ],
+            "dir": "down"
+          }
+        ],
+        "notes": [
+          "External 12 V heater supply and series high-limit thermostat + fuse required.",
+          "Relay pinout and DC rating must be independently verified before energizing."
+        ]
+      }
+    ],
+    "title": "Poultry incubator controller — 12 V DC heater",
+    "comments": [
+      "DRAFT: independent high-limit thermostat and fuse required externally.",
+      "DHT11 accuracy is insufficient for precision temperature control."
+    ],
+    "layout": [
+      [
+        "input",
+        "control"
+      ],
+      [
+        "sensor",
+        "relay"
+      ]
+    ]
+  },
+  "symbol_cache": {}
+}

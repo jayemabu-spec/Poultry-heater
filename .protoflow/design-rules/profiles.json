@@ -1,0 +1,150 @@
+{
+ "fingerprint": "31a32d2913b94b48",
+ "nets": {
+  "n:+5V": {
+   "name": "+5V",
+   "kind": "power_rail",
+   "basis": "declared",
+   "numbers": {
+    "ics": "2",
+    "caps": "3"
+   }
+  },
+  "n:GND": {
+   "name": "GND",
+   "kind": "ground",
+   "basis": "structural"
+  },
+  "n:RESET": {
+   "name": "RESET",
+   "kind": "external_io",
+   "basis": "structural"
+  },
+  "n:PGM_CLK": {
+   "name": "PGM_CLK",
+   "kind": "open_drain_bus",
+   "basis": "heuristic"
+  },
+  "n:PGM_OUT": {
+   "name": "PGM_OUT",
+   "kind": "external_io",
+   "basis": "structural"
+  },
+  "n:PGM_IN": {
+   "name": "PGM_IN",
+   "kind": "open_drain_bus",
+   "basis": "heuristic"
+  },
+  "n:DHT_DATA": {
+   "name": "DHT_DATA",
+   "kind": "clock",
+   "basis": "heuristic",
+   "numbers": {
+    "routed": "53.9 mm",
+    "vias": "1",
+    "edge": "~1 ns (assumed CMOS)",
+    "knee": "~318 MHz",
+    "critical": "~29 mm"
+   }
+  },
+  "n:HEAT_EN": {
+   "name": "HEAT_EN",
+   "kind": "clock",
+   "basis": "heuristic",
+   "numbers": {
+    "routed": "15.7 mm",
+    "edge": "~1 ns (assumed CMOS)",
+    "knee": "~318 MHz",
+    "critical": "~29 mm"
+   }
+  },
+  "p:U2.3": {
+   "name": "N_03AE74B1",
+   "kind": "digital_slow",
+   "basis": "structural"
+  },
+  "n:HEATER_COM": {
+   "name": "HEATER_COM",
+   "kind": "external_io",
+   "basis": "structural"
+  },
+  "n:COIL_LOW": {
+   "name": "COIL_LOW",
+   "kind": "digital_slow",
+   "basis": "structural"
+  },
+  "n:HEATER_NO": {
+   "name": "HEATER_NO",
+   "kind": "external_io",
+   "basis": "structural"
+  },
+  "p:K1.4": {
+   "name": "N_7C10314B",
+   "kind": "unclassified",
+   "basis": "heuristic"
+  },
+  "n:GATE": {
+   "name": "GATE",
+   "kind": "digital_slow",
+   "basis": "structural"
+  }
+ },
+ "parts": {
+  "C2": {
+   "roles": [
+    "decoupling(+5V)"
+   ],
+   "numbers": {
+    "C": "100 nF",
+    "Operating temperature range (Max) stress": "50~/125 °C"
+   }
+  },
+  "R1": {
+   "roles": [
+    "pull_up(RESET)"
+   ],
+   "numbers": {
+    "R": "10 kΩ"
+   }
+  },
+  "C1": {
+   "roles": [
+    "bulk(+5V)"
+   ],
+   "numbers": {
+    "C": "10 µF",
+    "Operating temperature range (Max) stress": "50~/125 °C"
+   }
+  },
+  "C3": {
+   "roles": [
+    "decoupling(+5V)"
+   ],
+   "numbers": {
+    "C": "100 nF",
+    "Operating temperature range (Max) stress": "50~/125 °C"
+   }
+  },
+  "R2": {
+   "roles": [
+    "pull_up(DHT_DATA)"
+   ],
+   "numbers": {
+    "R": "4.7 kΩ"
+   }
+  },
+  "R3": {
+   "numbers": {
+    "R": "1000 Ω"
+   }
+  },
+  "R4": {
+   "roles": [
+    "pull_down(GATE)"
+   ],
+   "numbers": {
+    "R": "10 kΩ"
+   }
+  }
+ }
+}

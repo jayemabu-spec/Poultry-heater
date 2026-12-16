@@ -1,0 +1,237 @@
+{
+  "version": 1,
+  "revision": 7,
+  "updated_at": "2026-12-16T23:11:21.934177Z",
+  "title": "Low-cost automatic water tank pump controller",
+  "summary": "12 V float-switch controller with dry-run and overflow protection, manual override, and a protected pump control output.",
+  "phase": "done",
+  "now": "Schematic and PCB are saved, fully routed and pass their electrical and design-rule checks.",
+  "board": {
+    "width_mm": 90.0,
+    "height_mm": 55.0,
+    "layers": 2,
+    "notes": "Rounded corners, mains motor switching external; through-hole terminals and relay with SMD passives."
+  },
+  "blocks": [
+    {
+      "id": "power",
+      "name": "12 V power and protection",
+      "kind": "power",
+      "status": "decided",
+      "parts": [
+        {
+          "key": "jk_msmd075_33",
+          "role": "Resettable input fuse",
+          "mpn": "JK-mSMD075-33",
+          "lcsc": "C369169",
+          "status": "chosen",
+          "reason": "33 V rated 0.75 A hold PTC; input protection, not precision short-circuit protection"
+        },
+        {
+          "key": "ss14",
+          "role": "Reverse polarity diode",
+          "mpn": "SS14",
+          "lcsc": "C2480",
+          "status": "chosen"
+        },
+        {
+          "key": "smaj18a",
+          "role": "Input TVS",
+          "mpn": "SMAJ18A",
+          "lcsc": "C19077538",
+          "status": "chosen"
+        }
+      ]
+    },
+    {
+      "id": "sensors",
+      "name": "Tank and source float switches",
+      "kind": "sensor",
+      "status": "planned"
+    },
+    {
+      "id": "logic",
+      "name": "Automatic and manual control",
+      "kind": "other",
+      "status": "decided",
+      "parts": [
+        {
+          "key": "srd_12vdc_sl_c",
+          "role": "Pilot latch relay",
+          "mpn": "SRD-12VDC-SL-C",
+          "lcsc": "C30431",
+          "status": "chosen",
+          "reason": "Widely used inexpensive 12 V 30 mA relay"
+        }
+      ]
+    },
+    {
+      "id": "output",
+      "name": "Pump control output",
+      "kind": "interface",
+      "status": "decided",
+      "parts": [
+        {
+          "key": "hl2310a",
+          "role": "Contactor coil switch",
+          "mpn": "HL2310A",
+          "lcsc": "C7420347",
+          "status": "chosen",
+          "reason": "60 V MOSFET; 12 V coil only, capped at 0.4 A design target"
+        }
+      ]
+    }
+  ],
+  "links": [
+    {
+      "from": "power",
+      "to": "logic",
+      "label": "12 V"
+    },
+    {
+      "from": "sensors",
+      "to": "logic",
+      "label": "Tank levels and water availability"
+    },
+    {
+      "from": "logic",
+      "to": "output",
+      "label": "Pump enable"
+    }
+  ],
+  "decisions": [
+    {
+      "title": "Pump power interface",
+      "choice": "External motor-rated contactor with 12 V DC coil",
+      "reason": "Pump rating is unspecified; keeping mains and motor current off the PCB limits the board to low-voltage control."
+    },
+    {
+      "title": "Manual override protection",
+      "choice": "ON/OFF/AUTO; ON still obeys both high-level and source-water interlocks",
+      "reason": "Manual operation must not defeat overflow and dry-run protection."
+    }
+  ],
+  "facts": [
+    {
+      "topic": "Latch logic",
+      "text": "Source-water and tank-high contacts are in series ahead of the selector; low-level float and pilot relay NO contact are parallel only in AUTO. Manual ON is still interlocked."
+    },
+    {
+      "topic": "Design boundaries",
+      "text": "Isolated regulated 12 V supply; 12 V DC external contactor coil up to 0.4 A nominal, not a mains or pump-current output. External motor protection essential."
+    },
+    {
+      "topic": "Relay footprint courtyard",
+      "text": "Closed the incomplete project-local K1 courtyard without altering pad numbers or the existing 3D model."
+    },
+    {
+      "topic": "PCB routing",
+      "text": "90 x 55 mm, two layers; all connections routed, GND pours on both sides; selected 0.45 A supply and 0.4 A coil currents are design assumptions."
+    },
+    {
+      "topic": "Connector markings",
+      "text": "J1 +/− input; J5 −/+ coil; J6 left-to-right ON / COM / AUTO. External source and high floats close when safe; low float closes when low."
+    },
+    {
+      "topic": "Supply track widths",
+      "text": "Power routing widened where possible to 0.5 mm; part of +12V remains 0.127 mm near C1 clearance. Current check uses 1 oz copper."
+    }
+  ],
+  "next_steps": [
+    "Confirm float wiring and test protection behavior with low-voltage equipment before connecting an external motor contactor"
+  ],
+  "activity": [
+    {
+      "at": "2026-12-16T22:56:22.422423Z",
+      "text": "Checking the project and establishing the pump control interface."
+    },
+    {
+      "at": "2026-12-16T22:56:22.422423Z",
+      "text": "Phase: Reading the brief"
+    },
+    {
+      "at": "2026-12-16T22:56:22.422423Z",
+      "text": "Laid out 4 blocks: 12 V power and protection, Tank and source float switches, Automatic and manual control, Pump control output"
+    },
+    {
+      "at": "2026-12-16T22:56:50.451634Z",
+      "text": "Selecting a 12 V pilot relay and protected contactor driver; mains motor power stays off the PCB."
+    },
+    {
+      "at": "2026-12-16T22:56:50.451634Z",
+      "text": "Phase: Choosing parts"
+    },
+    {
+      "at": "2026-12-16T22:56:50.451634Z",
+      "text": "Decided Pump power interface: External motor-rated contactor with 12 V DC coil, Manual override protection: ON/OFF/AUTO; ON still obeys both high-level and source-water interlocks"
+    },
+    {
+      "at": "2026-12-16T22:58:39.763178Z",
+      "text": "Drawing the float interlocks, relay latch, protected manual control and 12 V contactor driver."
+    },
+    {
+      "at": "2026-12-16T22:58:39.763178Z",
+      "text": "Phase: Drawing the schematic"
+    },
+    {
+      "at": "2026-12-16T22:58:39.763178Z",
+      "text": "Settled 12 V power and protection"
+    },
+    {
+      "at": "2026-12-16T22:58:39.763178Z",
+      "text": "Settled Automatic and manual control"
+    },
+    {
+      "at": "2026-12-16T22:58:39.763178Z",
+      "text": "Settled Pump control output"
+    },
+    {
+      "at": "2026-12-16T22:58:39.763178Z",
+      "text": "Chose 5 parts: JK-mSMD075-33, SS14, SMAJ18A and 2 more"
+    },
+    {
+      "at": "2026-12-16T22:58:39.763178Z",
+      "text": "Worked out Latch logic, Design boundaries"
+    },
+    {
+      "at": "2026-12-16T22:59:41.411528Z",
+      "text": "Schematic is saved; placing a two-layer low-voltage controller and edge terminals."
+    },
+    {
+      "at": "2026-12-16T22:59:41.411528Z",
+      "text": "Phase: Placing parts"
+    },
+    {
+      "at": "2026-12-16T22:59:41.411528Z",
+      "text": "Board: 90 × 55 mm · 2 layers"
+    },
+    {
+      "at": "2026-12-16T23:06:20.278127Z",
+      "text": "Inspecting the saved controller and preparing its PCB layout."
+    },
+    {
+      "at": "2026-12-16T23:08:00.686809Z",
+      "text": "PCB placement saved; routing the control and coil connections."
+    },
+    {
+      "at": "2026-12-16T23:08:00.686809Z",
+      "text": "Phase: Routing"
+    },
+    {
+      "at": "2026-12-16T23:08:00.686809Z",
+      "text": "Worked out Relay footprint courtyard"
+    },
+    {
+      "at": "2026-12-16T23:11:21.934177Z",
+      "text": "Schematic and PCB are saved, fully routed and pass their electrical and design-rule checks."
+    },
+    {
+      "at": "2026-12-16T23:11:21.934177Z",
+      "text": "Phase: Done"
+    },
+    {
+      "at": "2026-12-16T23:11:21.934177Z",
+      "text": "Worked out PCB routing, Connector markings, Supply track widths"
+    }
+  ]
+}

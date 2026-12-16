@@ -1,0 +1,378 @@
+{
+ "fingerprint": "c1e28cefa148a972",
+ "nets": {
+  "n:GND": {
+   "name": "GND",
+   "kind": "ground",
+   "basis": "structural"
+  },
+  "n:VBUS": {
+   "name": "VBUS",
+   "kind": "power_rail",
+   "basis": "declared"
+  },
+  "n:CC1": {
+   "name": "CC1",
+   "kind": "external_io",
+   "basis": "structural"
+  },
+  "n:CC2": {
+   "name": "CC2",
+   "kind": "external_io",
+   "basis": "structural"
+  },
+  "n:USB_DP": {
+   "name": "USB_DP",
+   "kind": "hs_diff_pair",
+   "basis": "heuristic"
+  },
+  "n:USB_DM": {
+   "name": "USB_DM",
+   "kind": "hs_diff_pair",
+   "basis": "heuristic"
+  },
+  "p:J1.A8": {
+   "name": "N_01021B2F",
+   "kind": "external_io",
+   "basis": "structural"
+  },
+  "p:J1.B8": {
+   "name": "N_7EFA92C4",
+   "kind": "external_io",
+   "basis": "structural"
+  },
+  "n:+3V3": {
+   "name": "+3V3",
+   "kind": "power_rail",
+   "basis": "declared",
+   "numbers": {
+    "ics": "2",
+    "caps": "4"
+   }
+  },
+  "p:U2.4": {
+   "name": "N_04AE7644",
+   "kind": "digital_slow",
+   "basis": "structural"
+  },
+  "n:RESET": {
+   "name": "RESET",
+   "kind": "control_strap",
+   "basis": "structural"
+  },
+  "n:BOOT": {
+   "name": "BOOT",
+   "kind": "digital_slow",
+   "basis": "structural"
+  },
+  "n:USB_MCU_DM": {
+   "name": "USB_MCU_DM",
+   "kind": "hs_diff_pair",
+   "basis": "heuristic"
+  },
+  "n:USB_MCU_DP": {
+   "name": "USB_MCU_DP",
+   "kind": "hs_diff_pair",
+   "basis": "heuristic"
+  },
+  "n:I2C_SDA": {
+   "name": "I2C_SDA",
+   "kind": "open_drain_bus",
+   "basis": "heuristic"
+  },
+  "n:I2C_SCL": {
+   "name": "I2C_SCL",
+   "kind": "open_drain_bus",
+   "basis": "heuristic"
+  },
+  "p:U1.8": {
+   "name": "N_9A7A692D",
+   "kind": "digital_slow",
+   "basis": "structural"
+  },
+  "p:U1.10": {
+   "name": "N_359D8FB6",
+   "kind": "digital_slow",
+   "basis": "structural"
+  },
+  "p:U1.12": {
+   "name": "N_339D8C90",
+   "kind": "digital_slow",
+   "basis": "structural"
+  },
+  "p:U1.16": {
+   "name": "N_379D92DC",
+   "kind": "digital_slow",
+   "basis": "structural"
+  },
+  "p:U1.18": {
+   "name": "N_3D9D9C4E",
+   "kind": "digital_slow",
+   "basis": "structural"
+  },
+  "p:U1.20": {
+   "name": "N_CF9AB08D",
+   "kind": "digital_slow",
+   "basis": "structural"
+  },
+  "p:U1.22": {
+   "name": "N_CD9AAD67",
+   "kind": "digital_slow",
+   "basis": "structural"
+  },
+  "p:U1.24": {
+   "name": "N_CB9AAA41",
+   "kind": "digital_slow",
+   "basis": "structural"
+  },
+  "p:U1.26": {
+   "name": "N_C99AA71B",
+   "kind": "digital_slow",
+   "basis": "structural"
+  },
+  "p:U1.29": {
+   "name": "N_C69AA262",
+   "kind": "digital_slow",
+   "basis": "structural"
+  },
+  "p:U1.31": {
+   "name": "N_CA986A17",
+   "kind": "digital_slow",
+   "basis": "structural"
+  },
+  "p:U1.33": {
+   "name": "N_CC986D3D",
+   "kind": "digital_slow",
+   "basis": "structural"
+  },
+  "p:U1.35": {
+   "name": "N_C69863CB",
+   "kind": "digital_slow",
+   "basis": "structural"
+  },
+  "p:U1.39": {
+   "name": "N_C2985D7F",
+   "kind": "digital_slow",
+   "basis": "structural"
+  },
+  "p:U1.38": {
+   "name": "N_C1985BEC",
+   "kind": "digital_slow",
+   "basis": "structural"
+  },
+  "p:U1.36": {
+   "name": "N_C798655E",
+   "kind": "digital_slow",
+   "basis": "structural"
+  },
+  "p:U1.37": {
+   "name": "N_C89866F1",
+   "kind": "digital_slow",
+   "basis": "structural"
+  },
+  "p:U1.6": {
+   "name": "N_8C7A5323",
+   "kind": "digital_slow",
+   "basis": "structural"
+  },
+  "p:U1.7": {
+   "name": "N_8B7A5190",
+   "kind": "digital_slow",
+   "basis": "structural"
+  },
+  "p:U1.9": {
+   "name": "N_997A679A",
+   "kind": "digital_slow",
+   "basis": "structural"
+  },
+  "p:U1.11": {
+   "name": "N_369D9149",
+   "kind": "digital_slow",
+   "basis": "structural"
+  },
+  "p:U1.15": {
+   "name": "N_3A9D9795",
+   "kind": "digital_slow",
+   "basis": "structural"
+  },
+  "p:U1.17": {
+   "name": "N_389D946F",
+   "kind": "digital_slow",
+   "basis": "structural"
+  },
+  "p:U1.19": {
+   "name": "N_3E9D9DE1",
+   "kind": "digital_slow",
+   "basis": "structural"
+  },
+  "p:U1.21": {
+   "name": "N_CE9AAEFA",
+   "kind": "digital_slow",
+   "basis": "structural"
+  },
+  "p:U1.23": {
+   "name": "N_CC9AABD4",
+   "kind": "digital_slow",
+   "basis": "structural"
+  },
+  "p:U1.25": {
+   "name": "N_CA9AA8AE",
+   "kind": "digital_slow",
+   "basis": "structural"
+  },
+  "p:U1.28": {
+   "name": "N_C79AA3F5",
+   "kind": "digital_slow",
+   "basis": "structural"
+  },
+  "p:U1.30": {
+   "name": "N_C9986884",
+   "kind": "digital_slow",
+   "basis": "structural"
+  },
+  "p:U1.32": {
+   "name": "N_CB986BAA",
+   "kind": "digital_slow",
+   "basis": "structural"
+  },
+  "p:U1.34": {
+   "name": "N_C5986238",
+   "kind": "digital_slow",
+   "basis": "structural"
+  },
+  "p:U3.5": {
+   "name": "N_628ACD00",
+   "kind": "digital_slow",
+   "basis": "structural"
+  }
+ },
+ "parts": {
+  "R1": {
+   "roles": [
+    "pull_down(CC1)"
+   ],
+   "numbers": {
+    "R": "5.1 kΩ"
+   }
+  },
+  "R2": {
+   "roles": [
+    "pull_down(CC2)"
+   ],
+   "numbers": {
+    "R": "5.1 kΩ"
+   }
+  },
+  "U2": {
+   "roles": [
+    "regulator"
+   ],
+   "numbers": {
+    "Vout": "3.3 V (fixed)"
+   }
+  },
+  "C1": {
+   "roles": [
+    "bulk(VBUS)",
+    "regulator_in(U2)"
+   ],
+   "numbers": {
+    "C": "10 µF",
+    "Operating temperature range (Max) stress": "50~/125 °C"
+   }
+  },
+  "C2": {
+   "roles": [
+    "bulk(+3V3)",
+    "regulator_out(U2)"
+   ],
+   "numbers": {
+    "C": "10 µF",
+    "Operating temperature range (Max) stress": "50~/125 °C"
+   }
+  },
+  "C3": {
+   "roles": [
+    "bulk(+3V3)",
+    "regulator_out(U2)"
+   ],
+   "numbers": {
+    "C": "10 µF",
+    "Operating temperature range (Max) stress": "50~/125 °C"
+   }
+  },
+  "C4": {
+   "roles": [
+    "decoupling(+3V3)",
+    "regulator_out(U2)"
+   ],
+   "numbers": {
+    "C": "100 nF",
+    "Operating temperature range (Max) stress": "50~/125 °C"
+   }
+  },
+  "C5": {
+   "numbers": {
+    "Operating temperature range (Max) stress": "50~/125 °C"
+   }
+  },
+  "R3": {
+   "roles": [
+    "pull_up(RESET)"
+   ],
+   "numbers": {
+    "R": "10 kΩ"
+   }
+  },
+  "R4": {
+   "roles": [
+    "pull_up(BOOT)"
+   ],
+   "numbers": {
+    "R": "10 kΩ"
+   }
+  },
+  "R5": {
+   "roles": [
+    "termination(USB_MCU_DM)"
+   ],
+   "numbers": {
+    "R": "22 Ω"
+   }
+  },
+  "R6": {
+   "roles": [
+    "termination(USB_MCU_DP)"
+   ],
+   "numbers": {
+    "R": "22 Ω"
+   }
+  },
+  "C6": {
+   "roles": [
+    "decoupling(+3V3)",
+    "regulator_out(U2)"
+   ],
+   "numbers": {
+    "C": "100 nF",
+    "Operating temperature range (Max) stress": "50~/125 °C"
+   }
+  },
+  "R7": {
+   "roles": [
+    "pull_up(I2C_SDA)"
+   ],
+   "numbers": {
+    "R": "4.7 kΩ"
+   }
+  },
+  "R8": {
+   "roles": [
+    "pull_up(I2C_SCL)"
+   ],
+   "numbers": {
+    "R": "4.7 kΩ"
+   }
+  }
+ }
+}
