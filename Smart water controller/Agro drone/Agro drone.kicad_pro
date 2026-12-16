@@ -23,5 +23,84 @@
         "min_copper_edge_clearance": 0.25
       }
     }
+  },
+  "net_settings": {
+    "meta": {
+      "version": 4
+    },
+    "classes": [
+      {
+        "name": "Default",
+        "clearance": 0.2,
+        "track_width": 0.25,
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "diff_pair_width": 0.2,
+        "diff_pair_gap": 0.25,
+        "wire_width": 6,
+        "bus_width": 12,
+        "line_style": 0,
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 2147483647,
+        "tuning_profile": ""
+      },
+      {
+        "name": "Default_W0.50",
+        "clearance": 0.2,
+        "track_width": 0.5,
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "diff_pair_width": 0.2,
+        "diff_pair_gap": 0.25,
+        "wire_width": 6,
+        "bus_width": 12,
+        "line_style": 0,
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 0,
+        "tuning_profile": ""
+      },
+      {
+        "name": "Default_W0.30",
+        "clearance": 0.2,
+        "track_width": 0.3,
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "diff_pair_width": 0.2,
+        "diff_pair_gap": 0.25,
+        "wire_width": 6,
+        "bus_width": 12,
+        "line_style": 0,
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 1,
+        "tuning_profile": ""
+      }
+    ],
+    "netclass_patterns": [
+      {
+        "netclass": "Default_W0.30",
+        "pattern": "/USB_DM"
+      },
+      {
+        "netclass": "Default_W0.30",
+        "pattern": "/USB_DP"
+      },
+      {
+        "netclass": "Default_W0.50",
+        "pattern": "/USB_MCU_DM"
+      },
+      {
+        "netclass": "Default_W0.50",
+        "pattern": "/USB_MCU_DP"
+      }
+    ]
   }
 }

@@ -1,5 +1,5 @@
 {
-  "kicadProjectRules": "da7d7faf949aaccdc10a9d606cab4b00b48cba59",
+  "kicadProjectRules": "71b0333d32af8b502894deab02f120528d772216",
   "schemaVersion": 1,
   "setupState": {
     "layerPreset": "twoLayer",
@@ -194,7 +194,18 @@
     "holeClearanceMm": 0.2,
     "ownFootprintHoleClearanceMm": 0.15,
     "routingGroups": [],
-    "differentialPairs": []
+    "differentialPairs": [
+      {
+        "positiveNetName": "/USB_MCU_DP",
+        "negativeNetName": "/USB_MCU_DM",
+        "targetSpacingMm": 0.2
+      },
+      {
+        "positiveNetName": "/USB_DP",
+        "negativeNetName": "/USB_DM",
+        "targetSpacingMm": 0.2
+      }
+    ]
   },
   "placementIntent": {
     "source": "inferred",
@@ -448,6 +459,41 @@
       "Pinned 2 connector-like footprint(s) near their current board edge."
     ]
   },
+  "netClasses": [
+    {
+      "name": "Default",
+      "description": "Board Setup defaults",
+      "clearanceMm": 0.2,
+      "traceWidthMm": 0.25,
+      "viaDiameterMm": 0.6,
+      "viaDrillMm": 0.3,
+      "netNames": []
+    },
+    {
+      "name": "Default_W0.50",
+      "description": "Board Setup defaults",
+      "clearanceMm": 0.2,
+      "traceWidthMm": 0.5,
+      "viaDiameterMm": 0.6,
+      "viaDrillMm": 0.3,
+      "netNames": [
+        "/USB_MCU_DP",
+        "/USB_MCU_DM"
+      ]
+    },
+    {
+      "name": "Default_W0.30",
+      "description": "Board Setup defaults",
+      "clearanceMm": 0.2,
+      "traceWidthMm": 0.3,
+      "viaDiameterMm": 0.6,
+      "viaDrillMm": 0.3,
+      "netNames": [
+        "/USB_DP",
+        "/USB_DM"
+      ]
+    }
+  ],
   "pageSetup": {
     "paperSize": "Infinite",
     "paperPortrait": false

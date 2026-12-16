@@ -1,5 +1,5 @@
 {
- "fingerprint": "c1e28cefa148a972",
+ "fingerprint": "4597e39ca6103443",
  "nets": {
   "n:GND": {
    "name": "GND",
@@ -68,12 +68,18 @@
   "n:USB_MCU_DM": {
    "name": "USB_MCU_DM",
    "kind": "hs_diff_pair",
-   "basis": "heuristic"
+   "basis": "heuristic",
+   "numbers": {
+    "routed": "16.1 mm"
+   }
   },
   "n:USB_MCU_DP": {
    "name": "USB_MCU_DP",
    "kind": "hs_diff_pair",
-   "basis": "heuristic"
+   "basis": "heuristic",
+   "numbers": {
+    "routed": "16.1 mm"
+   }
   },
   "n:I2C_SDA": {
    "name": "I2C_SDA",

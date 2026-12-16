@@ -1,5 +1,7 @@
 {
- "fingerprint": "c1e28cefa148a972",
+ "fingerprint": "4597e39ca6103443",
  "findings": [],
- "unknowns": {}
+ "unknowns": {
+  "edge rate": 2
+ }
 }
