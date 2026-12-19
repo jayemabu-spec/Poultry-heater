@@ -21,7 +21,7 @@ Temperature sensing with a DHT11 and an ATtiny85-controlled heater relay.
 - 5 V SPDT relay: SRD-05VDC-SL-C (C35449)
 
 ## Worked out
-- Sensor accuracy and sample interval: DHT11 datasheet pp. 2–3: temperature ±2 °C typical; minimum sampling period 2 s. Insufficient alone for precision incubation; independent overtemperature cutout required.
+- Sensor accuracy and sample interval: DHT11 datasheet pp. 2-3: temperature ±2 °C typical; minimum sampling period 2 s. Insufficient alone for precision incubation; independent overtemperature cutout required.
 - ATtiny85 pin assignments: Datasheet p. 2: PB0/1/2 are ISP MOSI/MISO/SCK, PB5 RESET. Keep ISP separate from heater and sensor pins.
 - Unverified relay: G5LE-14-DC5 manufacturer datasheet could not be retrieved; CAD symbol indicates pins 2/5 coil, 1 common, 3 NO, 4 NC, but do not energize until confirmed. Live stock was 2.
 - Sensor caveat: Sensor is mounted on board at edge, must sample chamber air away from heat; independent overtemperature cutoff in series with heater is mandatory.

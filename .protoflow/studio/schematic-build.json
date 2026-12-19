@@ -375,7 +375,7 @@
         ]
       }
     ],
-    "title": "Poultry incubator controller — 12 V DC heater",
+    "title": "Poultry incubator controller, 12 V DC heater",
     "comments": [
       "DRAFT: independent high-limit thermostat and fuse required externally.",
       "DHT11 accuracy is insufficient for precision temperature control."
@@ -761,7 +761,7 @@
         ]
       }
     ],
-    "title": "Poultry incubator controller — 12 V DC heater",
+    "title": "Poultry incubator controller, 12 V DC heater",
     "comments": [
       "DRAFT: independent high-limit thermostat and fuse required externally.",
       "DHT11 accuracy is insufficient for precision temperature control."

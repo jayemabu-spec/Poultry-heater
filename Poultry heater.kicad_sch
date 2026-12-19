@@ -1,7 +1,7 @@
 (kicad_sch (version 20250114) (generator "eeschema") (generator_version "9.0")
   (uuid "969f532d-927f-4ae4-8a7c-ad1bcfa9db42")
   (paper "A3")
-  (title_block (title "Poultry incubator controller — 12 V DC heater") (date "2026-12-17") (comment 1 "DRAFT: independent high-limit thermostat and fuse required externally.") (comment 2 "DHT11 accuracy is insufficient for precision temperature control."))
+  (title_block (title "Poultry incubator controller , 12 V DC heater") (date "2026-12-17") (comment 1 "DRAFT: independent high-limit thermostat and fuse required externally.") (comment 2 "DHT11 accuracy is insufficient for precision temperature control."))
   (lib_symbols
     (symbol "Device:C"
       (pin_numbers

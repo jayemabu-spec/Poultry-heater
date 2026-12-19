@@ -101,7 +101,7 @@
   "facts": [
     {
       "topic": "Sensor accuracy and sample interval",
-      "text": "DHT11 datasheet pp. 2–3: temperature ±2 °C typical; minimum sampling period 2 s. Insufficient alone for precision incubation; independent overtemperature cutout required."
+      "text": "DHT11 datasheet pp. 2-3: temperature ±2 °C typical; minimum sampling period 2 s. Insufficient alone for precision incubation; independent overtemperature cutout required."
     },
     {
       "topic": "ATtiny85 pin assignments",
